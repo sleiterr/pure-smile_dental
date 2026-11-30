@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@import "../styles/fonts.css";
+@import "../styles/theme.css";
+@import "../styles/variables.css";
+
+:root {
+  --background: #ffffff;
+  --text-primary: #66707A;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-primary);
+  font-family: var(--font-body), sans-serif;
+}

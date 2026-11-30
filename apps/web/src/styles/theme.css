@@ -1,0 +1,19 @@
+@theme inline {
+    --font-body: var(--font-inter);
+    --font-heading: var(--font-manrope);
+    --font-logo: var(--font-manrope);
+    --color-background: var(--background);
+
+    --color-primary: var(--text-primary);
+
+    --color-secondary: #fff;
+    --color-tertiary: #20252B;
+    --color-quaternary: #00BA8E;
+    --color-quinary: #003626;
+    --color-senary: #3F4954;
+    --color-septenary: #4F766A;
+
+
+    
+
+}
