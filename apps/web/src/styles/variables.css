@@ -1,0 +1,8 @@
+:root {
+    --gradient-hero-overlay: linear-gradient(90deg,
+            color(srgb 0.9569 0.9804 0.9725) 0%,
+            color(srgb 0.9569 0.9804 0.9725 / 0.94) 16%,
+            color(srgb 0.9569 0.9804 0.9725 / 0.7) 40.87%,
+            color(srgb 0.9569 0.9804 0.9725 / 0.32) 62.98%,
+            rgba(244, 250, 248, 0) 87.02%);
+}

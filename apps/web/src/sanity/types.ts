@@ -28,8 +28,11 @@ export type HomePage = {
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
+  heroEyebrow?: string;
   heroTitle?: string;
-  heroSubtitle?: string;
+  heroTitleAccent?: string;
+  heroTitleEnd?: string;
+  heroText?: string;
   heroImage?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -37,19 +40,9 @@ export type HomePage = {
     crop?: SanityImageCrop;
     _type: "image";
   };
-  heroButtonText?: string;
-  heroButtonLink?: string;
-  featuredTitle?: string;
-  promoTitle?: string;
-  promoImage?: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-  };
-  seoTitle?: string;
-  seoDescription?: string;
+  heroPrimaryButton?: string;
+  heroCallButton?: string;
+  heroPhone?: string;
 };
 
 export type SanityImageCrop = {
@@ -185,3 +178,34 @@ export type AllSanitySchemaTypes =
   | SanityImageAsset
   | Geopoint
   | Slug;
+
+// Source: ../web/src/sanity/queries.ts
+// Variable: HOME_PAGE_QUERY
+// Query: *[_type == "homePage"][0]{    heroEyebrow,    heroTitle,    heroTitleAccent,    heroTitleEnd,    heroText,    heroImage{      ...,      asset->{url}    },    heroPrimaryButton,    heroPhone,    heroCallButton,    heroPhone,  }
+export type HOME_PAGE_QUERY_RESULT = {
+  heroEyebrow: string | null;
+  heroTitle: string | null;
+  heroTitleAccent: string | null;
+  heroTitleEnd: string | null;
+  heroText: string | null;
+  heroImage: {
+    asset: {
+      url: string | null;
+    } | null;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  } | null;
+  heroPrimaryButton: string | null;
+  heroCallButton: string | null;
+  heroPhone: string | null;
+} | null;
+
+// Query TypeMap
+import "@sanity/client";
+declare module "@sanity/client" {
+  interface SanityQueries {
+    '\n  *[_type == "homePage"][0]{\n    heroEyebrow,\n    heroTitle,\n    heroTitleAccent,\n    heroTitleEnd,\n    heroText,\n    heroImage{\n      ...,\n      asset->{url}\n    },\n    heroPrimaryButton,\n    heroPhone,\n    heroCallButton,\n    heroPhone,\n  }\n': HOME_PAGE_QUERY_RESULT;
+  }
+}
