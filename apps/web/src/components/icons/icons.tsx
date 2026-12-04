@@ -19,3 +19,22 @@ export const ToothIcon = (props: IconProps) => (
     />
   </svg>
 );
+
+export const PriceListIcon = (props: IconProps) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="20"
+    viewBox="0 0 18 20"
+    fill="none"
+    {...props}
+  >
+    <path
+      d="M4.6 5.8H13M4.6 10.6H13M2.56 1H15.04C15.9016 1 16.6 1.80589 16.6 2.8V19L14 17.2L11.4 19L8.8 17.2L6.2 19L3.6 17.2L1 19V2.8C1 1.80589 1.69844 1 2.56 1Z"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      stroke="currentColor"
+    />
+  </svg>
+);

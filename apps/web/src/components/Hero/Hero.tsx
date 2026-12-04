@@ -45,12 +45,13 @@ const Hero = ({ data }: HeroSectionProps) => {
         </div>
         <div className="flex flex-col w-150 max-w-full mb-10">
           {data?.heroTitle && (
-            <h1 className="font-bold text-6xl text-tertiary leading-[1.15] tracking-[-2.5px]">
+            <h1 className="font-bold text-6xl text-tertiary leading-[1.15] tracking-[-2.5px] pb-4">
               {data.heroTitle}{" "}
               <span className="text-quaternary">{data.heroTitleAccent}</span>{" "}
               <span>{data.heroTitleEnd}</span>
             </h1>
           )}
+          <p className="font-normal text-xl w-130.75">{data?.heroText}</p>
         </div>
         <div className="flex flex-wrap items-center gap-4">
           <CtaPrimary href={`tel:${data?.heroPhone}`}>

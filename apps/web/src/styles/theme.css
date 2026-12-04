@@ -5,6 +5,9 @@
     --color-background: var(--background);
 
     --color-primary: var(--text-primary);
+    /** Logo color */
+    --color-logo: #20252B;
+    --color-logo-bg: #00BA8E;
 
     --color-icon: #00BA8E;
 
