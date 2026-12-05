@@ -38,3 +38,116 @@ export const PriceListIcon = (props: IconProps) => (
     />
   </svg>
 );
+
+//? About Icon
+export const VerifiedIcon = (props: IconProps) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 20 20"
+    fill="none"
+    {...props}
+  >
+    <path
+      d="M6.60757 3.66247L5.34631 3.60353C4.3655 3.55769 3.55781 4.36538 3.60365 5.34618L3.66259 6.60744C3.68576 7.10314 3.48684 7.58337 3.11995 7.91749L2.18642 8.76765C1.46048 9.42882 1.46048 10.571 2.18642 11.2322L3.11995 12.0823C3.48684 12.4164 3.68576 12.8967 3.66259 13.3924L3.60365 14.6537C3.55781 15.6344 4.3655 16.4422 5.3463 16.3963L6.60757 16.3373C7.10326 16.3142 7.58349 16.5131 7.91762 16.88L8.76777 17.8135C9.42894 18.5395 10.5711 18.5395 11.2323 17.8135L12.0824 16.88C12.4165 16.5131 12.8968 16.3142 13.3925 16.3373L14.6538 16.3963C15.6345 16.4422 16.4423 15.6344 16.3964 14.6537L16.3374 13.3924C16.3143 12.8967 16.5132 12.4164 16.8801 12.0823L17.8136 11.2322C18.5396 10.571 18.5396 9.42882 17.8136 8.76765L16.8801 7.91749C16.5132 7.58337 16.3143 7.10314 16.3374 6.60744L16.3964 5.34619C16.4423 4.36538 15.6345 3.55769 14.6538 3.60353L13.3925 3.66247C12.8968 3.68564 12.4165 3.48672 12.0824 3.11983L11.2323 2.1863C10.5711 1.46036 9.42894 1.46036 8.76777 2.1863L7.91762 3.11983C7.58349 3.48672 7.10326 3.68564 6.60757 3.66247Z"
+      strokeWidth="1.25"
+      stroke="currentColor"
+    />
+    <path
+      d="M7.5 9.99992L9.16667 11.6666L12.5 8.33325"
+      strokeWidth="1.25"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      stroke="currentColor"
+    />
+  </svg>
+);
+
+//? Rating Icon
+export const StarIcon = (props: IconProps) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="8 8 20 19"
+    fill="none"
+    {...props}
+  >
+    <path
+      d="M18 9L20.7834 14.602L27 15.4962L22.5054 19.8485L23.5668 26L18 23.0913L12.4332 26L13.4946 19.8485L9 15.4962L15.2166 14.602L18 9Z"
+      strokeWidth="1.8"
+      strokeLinejoin="round"
+      stroke="currentColor"
+    />
+  </svg>
+);
+
+export const UserIcon = (props: IconProps) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    {...props}
+  >
+    <path
+      d="M12 8C12 9.65685 10.6569 11 9 11C7.34315 11 6 9.65685 6 8C6 6.34315 7.34315 5 9 5C10.6569 5 12 6.34315 12 8Z"
+      strokeWidth="1.8"
+      stroke="currentColor"
+    />
+    <path
+      d="M3.5 19C3.85 15.88 5.65 14 9 14C12.35 14 14.15 15.88 14.5 19"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      stroke="currentColor"
+    />
+    <path
+      d="M15.5 6.5C16.163 6.5 16.7989 6.76339 17.2678 7.23223C17.7366 7.70107 18 8.33696 18 9C18 9.66304 17.7366 10.2989 17.2678 10.7678C16.7989 11.2366 16.163 11.5 15.5 11.5M17 14C19.1 14.35 20.3 15.65 20.5 17.5"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      stroke="currentColor"
+    />
+  </svg>
+);
+
+export const TrophyIcon = (props: IconProps) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    {...props}
+  >
+    <path
+      d="M7 4H17V8.5C17 11.54 14.76 14 12 14C9.24 14 7 11.54 7 8.5V4Z"
+      strokeWidth="1.8"
+      strokeLinejoin="round"
+      stroke="currentColor"
+    />
+    <path
+      d="M7 6H4.5V8.25C4.5 11.15 6.07 13 8.5 13M17 6H19.5V8.25C19.5 11.15 17.93 13 15.5 13M12 14V17M8.5 20H15.5M9.5 17H14.5"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      stroke="currentColor"
+    />
+  </svg>
+);
+
+export const HealthyToothIcon = (props: IconProps) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    {...props}
+  >
+    <path
+      d="M7.39999 5.19998C8.54999 3.64998 10.52 3.64998 12 4.64998C13.48 3.64998 15.45 3.64998 16.6 5.19998C18.3 7.49998 16.85 10.8 15.9 12.85C15.18 14.4 14.7 17.1 13.55 17.1C12.5 17.1 12.5 15 11.5 15C10.5 15 10.55 17.1 9.49999 17.1C8.34999 17.1 7.86999 14.4 7.14999 12.85C6.19999 10.8 5.69999 7.49998 7.39999 5.19998Z"
+      strokeWidth="1.7"
+      strokeLinejoin="round"
+      stroke="currentColor"
+    />
+    <path
+      d="M15.8 5.7001L16.9 6.8001L19.1 4.6001"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      stroke="currentColor"
+    />
+  </svg>
+);

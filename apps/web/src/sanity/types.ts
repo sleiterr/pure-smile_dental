@@ -43,6 +43,25 @@ export type HomePage = {
   heroPrimaryButton?: string;
   heroCallButton?: string;
   heroPhone?: string;
+  heroStatus?: Array<{
+    icon?: "star" | "users" | "trophy" | "healthyTooth";
+    value?: string;
+    label?: string;
+    _type: "stats";
+    _key: string;
+  }>;
+  aboutImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  aboutEyebrow?: string;
+  aboutTitle?: string;
+  aboutText?: string;
+  aboutListTitle?: string;
+  aboutFeatures?: Array<string>;
 };
 
 export type SanityImageCrop = {
@@ -181,7 +200,7 @@ export type AllSanitySchemaTypes =
 
 // Source: ../web/src/sanity/queries.ts
 // Variable: HOME_PAGE_QUERY
-// Query: *[_type == "homePage"][0]{    heroEyebrow,    heroTitle,    heroTitleAccent,    heroTitleEnd,    heroText,    heroImage{      ...,      asset->{url}    },    heroPrimaryButton,    heroPhone,    heroCallButton,    heroPhone,  }
+// Query: *[_type == "homePage" && _id == "homePage"][0]{    heroEyebrow,    heroTitle,    heroTitleAccent,    heroTitleEnd,    heroText,    heroImage{      ...,      asset->{url}    },    heroPrimaryButton,    heroPhone,    heroCallButton,    heroPhone,    heroStatus,        }
 export type HOME_PAGE_QUERY_RESULT = {
   heroEyebrow: string | null;
   heroTitle: string | null;
@@ -198,14 +217,42 @@ export type HOME_PAGE_QUERY_RESULT = {
     _type: "image";
   } | null;
   heroPrimaryButton: string | null;
-  heroCallButton: string | null;
   heroPhone: string | null;
+  heroCallButton: string | null;
+  heroStatus: Array<{
+    icon?: "healthyTooth" | "star" | "trophy" | "users";
+    value?: string;
+    label?: string;
+    _type: "stats";
+    _key: string;
+  }> | null;
+} | null;
+
+// Source: ../web/src/sanity/queries.ts
+// Variable: ABOUT_SECTION_QUERY
+// Query: *[_type == "homePage" && _id == "homePage"][0]{        aboutImage{          ...,          asset->{url}        },        aboutEyebrow,        aboutTitle,        aboutText,    aboutListTitle,    aboutFeatures  }
+export type ABOUT_SECTION_QUERY_RESULT = {
+  aboutImage: {
+    asset: {
+      url: string | null;
+    } | null;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  } | null;
+  aboutEyebrow: string | null;
+  aboutTitle: string | null;
+  aboutText: string | null;
+  aboutListTitle: string | null;
+  aboutFeatures: Array<string> | null;
 } | null;
 
 // Query TypeMap
 import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
-    '\n  *[_type == "homePage"][0]{\n    heroEyebrow,\n    heroTitle,\n    heroTitleAccent,\n    heroTitleEnd,\n    heroText,\n    heroImage{\n      ...,\n      asset->{url}\n    },\n    heroPrimaryButton,\n    heroPhone,\n    heroCallButton,\n    heroPhone,\n  }\n': HOME_PAGE_QUERY_RESULT;
+    '\n  *[_type == "homePage" && _id == "homePage"][0]{\n    heroEyebrow,\n    heroTitle,\n    heroTitleAccent,\n    heroTitleEnd,\n    heroText,\n    heroImage{\n      ...,\n      asset->{url}\n    },\n    heroPrimaryButton,\n    heroPhone,\n    heroCallButton,\n    heroPhone,\n    heroStatus,\n    \n    }\n    ': HOME_PAGE_QUERY_RESULT;
+    '\n      *[_type == "homePage" && _id == "homePage"][0]{\n        aboutImage{\n          ...,\n          asset->{url}\n        },\n        aboutEyebrow,\n        aboutTitle,\n        aboutText,\n    aboutListTitle,\n    aboutFeatures\n  }\n': ABOUT_SECTION_QUERY_RESULT;
   }
 }

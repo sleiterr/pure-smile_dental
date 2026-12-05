@@ -5,6 +5,9 @@
     --color-background: var(--background);
 
     --color-primary: var(--text-primary);
+
+    --shadow-cta: 0 12px 24px 0 rgb(0 186 142 / 0.2);
+
     /** Logo color */
     --color-logo: #20252B;
     --color-logo-bg: #00BA8E;
@@ -24,4 +27,6 @@
     --color-cta-primary: #00BA8E;
     --color-cta-primary-hover: #1AC9A0;
 
+    /** Rating colors */
+    --color-icon-box: #D7F5F0;
 }

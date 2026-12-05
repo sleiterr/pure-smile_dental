@@ -1,9 +1,9 @@
-import {defineArrayMember, defineField, defineType, validation} from 'sanity'
+import {defineArrayMember, defineField, defineType} from 'sanity'
 import {HomeIcon} from '@sanity/icons'
 
 const sectionGrups = [
   ['hero', 'Hero'],
-  ['featured', 'Featured Menu'],
+  ['about', 'About'],
   ['promo', 'Promo'],
   ['seo', 'SEO'],
 ]
@@ -91,6 +91,107 @@ export const homePageType = defineType({
         Rule.required()
           .regex(/^\+\d{8,15}$/, {name: 'phone'})
           .error('Use format +4598920308'),
+    }),
+
+    //? Rating
+    defineField({
+      name: 'heroStatus',
+      title: 'Hero Stats',
+      type: 'array',
+      group: 'hero',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'stats',
+          fields: [
+            defineField({
+              name: 'icon',
+              title: 'Icon',
+              type: 'string',
+              options: {
+                list: [
+                  {title: 'Star', value: 'star'},
+                  {title: 'Users', value: 'users'},
+                  {title: 'Trophy', value: 'trophy'},
+                  {title: 'Healthy Tooth', value: 'healthyTooth'},
+                ],
+              },
+            }),
+
+            defineField({
+              name: 'value',
+              title: 'Value',
+              type: 'string',
+              description: 'e.g. "4.9/5", "15+", "10k+"',
+            }),
+
+            defineField({
+              name: 'label',
+              title: 'Label',
+              type: 'string',
+              description: 'e.g. "Patient Rating"',
+            }),
+          ],
+          preview: {
+            select: {title: 'value', subtitle: 'label'},
+          },
+        }),
+      ],
+      validation: (Rule) => Rule.max(4),
+    }),
+
+    //! About Section
+    defineField({
+      name: 'aboutImage',
+      title: 'About Image',
+      type: 'image',
+      group: 'about',
+      options: {hotspot: true},
+    }),
+
+    defineField({
+      name: 'aboutEyebrow',
+      title: 'About Eyebrow',
+      type: 'string',
+      group: 'about',
+    }),
+
+    defineField({
+      name: 'aboutTitle',
+      title: 'About Title',
+      type: 'string',
+      group: 'about',
+      validation: (Rule) => Rule.required(),
+    }),
+
+    defineField({
+      name: 'aboutText',
+      title: 'About Text',
+      type: 'text',
+      rows: 6,
+      group: 'about',
+      description: 'Separate paragraphs with an empty line.',
+    }),
+
+    defineField({
+      name: 'aboutListTitle',
+      title: 'About List Title',
+      type: 'string',
+      group: 'about',
+      description: 'e.g. "What You Can Expect from Us"',
+    }),
+
+    defineField({
+      name: 'aboutFeatures',
+      title: 'About Features',
+      type: 'array',
+      group: 'about',
+      of: [
+        defineArrayMember({
+          type: 'string',
+        }),
+      ],
+      validation: (Rule) => Rule.max(8),
     }),
   ],
 })

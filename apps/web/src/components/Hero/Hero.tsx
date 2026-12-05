@@ -1,9 +1,10 @@
 import Image from "next/image";
 import { Sparkles, CalendarDays } from "lucide-react";
-import clsx from "clsx";
 
 import { ToothIcon } from "../icons/icons";
+import Eyebrow from "../ui/Eyebrow";
 import CtaPrimary from "../Button/CtaPrimary";
+import Rating from "./Rating";
 
 import type { HOME_PAGE_QUERY_RESULT } from "@/sanity/types";
 
@@ -30,19 +31,12 @@ const Hero = ({ data }: HeroSectionProps) => {
         />
       )}
       <div className="pointer-events-none absolute inset-0 z-1 bg-(image:--gradient-hero-overlay)" />
-      <div className="absolute z-10 inset-0 flex flex-col justify-center left-30 w-143.75">
-        <div className="mb-6">
-          <span
-            className={clsx(
-              "inline-flex items-center gap-2",
-              "font-medium text-sm text-quinary",
-              "bg-hero-span-bg py-2 px-3 rounded-full",
-            )}
-          >
-            <Sparkles className="text-icon w-5 h-5" />
-            {data?.heroEyebrow}
-          </span>
-        </div>
+      <div className="absolute z-10 inset-0 flex flex-col justify-center left-30 w-150">
+        {/* Eyebrow */}
+        <Eyebrow icon={<Sparkles className="text-icon w-5 h-5" />}>
+          {data?.heroEyebrow}
+        </Eyebrow>
+
         <div className="flex flex-col w-150 max-w-full mb-10">
           {data?.heroTitle && (
             <h1 className="font-bold text-6xl text-tertiary leading-[1.15] tracking-[-2.5px] pb-4">
@@ -54,7 +48,7 @@ const Hero = ({ data }: HeroSectionProps) => {
           <p className="font-normal text-xl w-130.75">{data?.heroText}</p>
         </div>
         <div className="flex flex-wrap items-center gap-4">
-          <CtaPrimary href={`tel:${data?.heroPhone}`}>
+          <CtaPrimary className="shadow-cta" href={`tel:${data?.heroPhone}`}>
             <CalendarDays className="size-5.5" /> {data?.heroCallButton}
           </CtaPrimary>
           <CtaPrimary
@@ -65,6 +59,7 @@ const Hero = ({ data }: HeroSectionProps) => {
             <ToothIcon className="size-5" /> {data?.heroPrimaryButton}
           </CtaPrimary>
         </div>
+        <Rating data={data?.heroStatus} />
       </div>
     </section>
   );
