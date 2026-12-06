@@ -15,6 +15,46 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: schema.json
+export type DayHours = {
+  _type: "dayHours";
+  day?:
+    | "monday"
+    | "tuesday"
+    | "wednesday"
+    | "thursday"
+    | "friday"
+    | "saturday"
+    | "sunday";
+  open?: string;
+  close?: string;
+};
+
+export type ClinicInfo = {
+  _id: string;
+  _type: "clinicInfo";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  address?: string;
+  mapsUrl?: string;
+  phone?: string;
+  email?: string;
+  acceptingPatients?: boolean;
+  statusOpenText?: string;
+  statusClosedText?: string;
+  openingHours?: Array<
+    {
+      _key: string;
+    } & DayHours
+  >;
+  phoneHours?: Array<
+    {
+      _key: string;
+    } & DayHours
+  >;
+};
+
 export type SanityImageAssetReference = {
   _ref: string;
   _type: "reference";
@@ -184,6 +224,8 @@ export type Slug = {
 };
 
 export type AllSanitySchemaTypes =
+  | DayHours
+  | ClinicInfo
   | SanityImageAssetReference
   | HomePage
   | SanityImageCrop
