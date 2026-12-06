@@ -39,7 +39,7 @@ const Hero = ({ data }: HeroSectionProps) => {
 
         <div className="flex flex-col w-150 max-w-full mb-10">
           {data?.heroTitle && (
-            <h1 className="font-bold text-6xl text-tertiary leading-[1.15] tracking-[-2.5px] pb-4">
+            <h1 className="font-heading font-bold text-6xl text-tertiary leading-[1.15] tracking-[-2.5px] pb-4">
               {data.heroTitle}{" "}
               <span className="text-quaternary">{data.heroTitleAccent}</span>{" "}
               <span>{data.heroTitleEnd}</span>

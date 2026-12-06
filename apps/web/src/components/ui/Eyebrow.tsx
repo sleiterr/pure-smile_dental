@@ -15,7 +15,7 @@ const Eyebrow = ({ children, icon, className }: EyebrowProps) => {
       <span
         className={clsx(
           "inline-flex items-center gap-2",
-          "font-medium text-sm text-quinary",
+          "font-normal text-sm text-quinary",
           "bg-hero-span-bg py-2 px-3 rounded-full",
         )}
       >

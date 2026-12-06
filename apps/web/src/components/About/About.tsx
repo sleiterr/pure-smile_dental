@@ -2,8 +2,7 @@ import Image from "next/image";
 import SectionPage from "@/components/Section/Section";
 import Eyebrow from "../ui/Eyebrow";
 import { VerifiedIcon } from "../icons/icons";
-
-import { Sparkles } from "lucide-react";
+import ExpectList from "./ExpectList";
 
 import type { ABOUT_SECTION_QUERY_RESULT } from "@/sanity/types";
 
@@ -13,27 +12,44 @@ export type AboutSectionProps = {
 
 const About = ({ data }: AboutSectionProps) => {
   const imageUrl = data?.aboutImage?.asset?.url;
+  const paragraf = data?.aboutText?.split(/\n\s*\n/).filter(Boolean) ?? [];
 
   return (
-    <SectionPage id="about" className="grid grid-cols-2 gap-6 py-56!">
+    <SectionPage id="about" className="grid grid-cols-2 gap-16 py-56!">
       {imageUrl && (
-        <div className="mt-6">
+        <div className="mt-16">
           <Image
             src={imageUrl}
             alt="About Image"
-            width={600}
+            width={680}
             height={400}
             className="rounded-xl"
           />
         </div>
       )}
-      <div className="">
+      <div className="flex flex-col w-116.25">
         {/* Eyebrow */}
         <Eyebrow icon={<VerifiedIcon className="text-icon w-5 h-5" />}>
           {data?.aboutEyebrow}
         </Eyebrow>
-        <h2 className="text-3xl font-bold mb-4">{data?.aboutTitle}</h2>
-        <p className="text-lg">{data?.aboutText}</p>
+        <div className="">
+          <h2 className="font-heading font-semibold text-5xl text-tertiary mb-4">
+            {data?.aboutTitle}
+          </h2>
+          <div className="space-y-4">
+            {paragraf.map((p, i) => (
+              <p key={i} className="font-normal text-base">
+                {p}
+              </p>
+            ))}
+          </div>
+        </div>
+        <div className="mt-4 pt-7 border-t border-line">
+          <h4 className="font-heading font-semibold text-xl text-quinary pb-4">
+            {data?.aboutListTitle}
+          </h4>
+          <ExpectList aboutFeatures={data?.aboutFeatures ?? []} />
+        </div>
       </div>
     </SectionPage>
   );

@@ -32,7 +32,7 @@ export default async function RootLayout({
       lang="en"
       data-scroll-behavior="smooth"
       style={{ scrollbarGutter: "stable" }}
-      className={`${inter.variable} ${manrope.variable} h-full antialiased`}
+      className={`${inter.variable} ${manrope.variable} h-full antialiased scroll-smooth`}
     >
       <body suppressHydrationWarning className="min-h-full flex flex-col">
         <Header />
