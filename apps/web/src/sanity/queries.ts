@@ -33,3 +33,18 @@ export const ABOUT_SECTION_QUERY = defineQuery(`
     aboutFeatures
   }
 `);
+
+export const CLINIC_INFO_QUERY = defineQuery(`
+  *[_type == "clinicInfo"][0]{
+    name,
+    address,
+    mapsUrl,
+    phone,
+    email,
+    acceptingPatients,
+    statusOpenText,
+    statusClosedText,
+    openingHours[]{_key, day, open, close},
+    phoneHours[]{_key, day, open, close}
+  }
+`);

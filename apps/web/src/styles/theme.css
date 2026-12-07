@@ -15,12 +15,15 @@
 
     --color-icon: #00BA8E;
 
+    /** Text colors */
     --color-secondary: #fff;
     --color-tertiary: #20252B;
     --color-quaternary: #00BA8E;
     --color-quinary: #003626;
     --color-senary: #3F4954;
     --color-septenary: #4F766A;
+    --color-octonary: #677A64;
+    --color-nonary: #A64D2E;
 
     --color-hero-span-bg: #d7f5f0;
 
@@ -30,4 +33,12 @@
 
     /** Rating colors */
     --color-icon-box: #D7F5F0;
+
+    /** Clinic widget colors */
+    --color-contact-info: #003626;
+    --shadow-widget: 0 26px 70px rgba(32, 37, 43, 0.18);
+    --color-border-widget: rgba(0, 54, 38, 0.6);
+    
+    --color-status-bg-widget-open: #EDF1EC;
+    --color-status-bg-widget-closed: #F9EEE9;
 }

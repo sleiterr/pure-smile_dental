@@ -5,21 +5,23 @@ import { ToothIcon } from "../icons/icons";
 import Eyebrow from "../ui/Eyebrow";
 import CtaPrimary from "../Button/CtaPrimary";
 import Rating from "./Rating";
+import ClinicWidget from "../ClinicWidget/ClinicWidget";
 
-import type { HOME_PAGE_QUERY_RESULT } from "@/sanity/types";
+import type {
+  CLINIC_INFO_QUERY_RESULT,
+  HOME_PAGE_QUERY_RESULT,
+} from "@/sanity/types";
 
 export type HeroSectionProps = {
   data: HOME_PAGE_QUERY_RESULT;
+  clinic: CLINIC_INFO_QUERY_RESULT;
 };
 
-const Hero = ({ data }: HeroSectionProps) => {
+const Hero = ({ data, clinic }: HeroSectionProps) => {
   const imageUrl = data?.heroImage?.asset?.url;
 
   return (
-    <section
-      id="hero"
-      className="relative w-full aspect-1440/860 overflow-hidden"
-    >
+    <section id="hero" className="relative w-full aspect-1440/860 min-h-125">
       {imageUrl && (
         <Image
           src={imageUrl}
@@ -61,6 +63,7 @@ const Hero = ({ data }: HeroSectionProps) => {
         </div>
         <Rating data={data?.heroStatus} />
       </div>
+      {clinic && <ClinicWidget clinic={clinic} />}
     </section>
   );
 };

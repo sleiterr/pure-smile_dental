@@ -290,11 +290,54 @@ export type ABOUT_SECTION_QUERY_RESULT = {
   aboutFeatures: Array<string> | null;
 } | null;
 
+// Source: ../web/src/sanity/queries.ts
+// Variable: CLINIC_INFO_QUERY
+// Query: *[_type == "clinicInfo"][0]{    name,    address,    mapsUrl,    phone,    email,    acceptingPatients,    statusOpenText,    statusClosedText,    openingHours[]{_key, day, open, close},    phoneHours[]{_key, day, open, close}  }
+export type CLINIC_INFO_QUERY_RESULT = {
+  name: string | null;
+  address: string | null;
+  mapsUrl: string | null;
+  phone: string | null;
+  email: string | null;
+  acceptingPatients: boolean | null;
+  statusOpenText: string | null;
+  statusClosedText: string | null;
+  openingHours: Array<{
+    _key: string;
+    day:
+      | "friday"
+      | "monday"
+      | "saturday"
+      | "sunday"
+      | "thursday"
+      | "tuesday"
+      | "wednesday"
+      | null;
+    open: string | null;
+    close: string | null;
+  }> | null;
+  phoneHours: Array<{
+    _key: string;
+    day:
+      | "friday"
+      | "monday"
+      | "saturday"
+      | "sunday"
+      | "thursday"
+      | "tuesday"
+      | "wednesday"
+      | null;
+    open: string | null;
+    close: string | null;
+  }> | null;
+} | null;
+
 // Query TypeMap
 import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
     '\n  *[_type == "homePage" && _id == "homePage"][0]{\n    heroEyebrow,\n    heroTitle,\n    heroTitleAccent,\n    heroTitleEnd,\n    heroText,\n    heroImage{\n      ...,\n      asset->{url}\n    },\n    heroPrimaryButton,\n    heroPhone,\n    heroCallButton,\n    heroPhone,\n    heroStatus,\n    \n    }\n    ': HOME_PAGE_QUERY_RESULT;
     '\n      *[_type == "homePage" && _id == "homePage"][0]{\n        aboutImage{\n          ...,\n          asset->{url}\n        },\n        aboutEyebrow,\n        aboutTitle,\n        aboutText,\n    aboutListTitle,\n    aboutFeatures\n  }\n': ABOUT_SECTION_QUERY_RESULT;
+    '\n  *[_type == "clinicInfo"][0]{\n    name,\n    address,\n    mapsUrl,\n    phone,\n    email,\n    acceptingPatients,\n    statusOpenText,\n    statusClosedText,\n    openingHours[]{_key, day, open, close},\n    phoneHours[]{_key, day, open, close}\n  }\n': CLINIC_INFO_QUERY_RESULT;
   }
 }
