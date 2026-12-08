@@ -2,11 +2,7 @@ import { CLINIC_INFO_QUERY_RESULT } from "@/sanity/types";
 import { clsx } from "clsx";
 import { MoveRight, Phone, Mail } from "lucide-react";
 
-const formaPhone = (phone: string) =>
-  phone
-    .replace("+45", "")
-    .replace(/(\d{2})(?=\d)/g, "$1 ")
-    .trim();
+import { formatPhone } from "./utils";
 
 const ContactInfo = ({ clinic }: ContactInfoProps) => {
   const { name, address, phone, email, mapsUrl } = clinic;
@@ -57,7 +53,7 @@ const ContactInfo = ({ clinic }: ContactInfoProps) => {
                   "group-hover:text-quaternary transition-colors",
                 )}
               >
-                {formaPhone(phone)}
+                {formatPhone(phone)}
               </p>
             </div>
           </a>

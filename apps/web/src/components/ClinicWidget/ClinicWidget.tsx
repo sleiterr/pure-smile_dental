@@ -2,7 +2,6 @@ import { clsx } from "clsx";
 import ClinicStatus from "./ClinicStatus";
 import ContactInfo from "./ContactInfo";
 import OpeningHours from "./OpeningHours";
-import PhoneHoursToday from "./PhoneHoursToday";
 
 import type { CLINIC_INFO_QUERY_RESULT } from "@/sanity/types";
 
@@ -27,15 +26,17 @@ const ClinicWidget = ({ clinic }: Props) => {
       <div className="bg-contact-info p-8 flex flex-col justify-between">
         <ContactInfo clinic={clinic} />
       </div>
-      <div className="p-8">
+      <div>
         {clinic.acceptingPatients !== null && statusText && (
           <ClinicStatus
             accepting={clinic.acceptingPatients}
             text={statusText}
           />
         )}
-        <OpeningHours clinic={clinic.openingHours} />
-        <PhoneHoursToday clinic={clinic.phone} />
+        <OpeningHours
+          openingHours={clinic.openingHours}
+          phoneHours={clinic.phoneHours}
+        />
       </div>
     </aside>
   );

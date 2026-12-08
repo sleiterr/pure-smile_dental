@@ -38,7 +38,14 @@
     --color-contact-info: #003626;
     --shadow-widget: 0 26px 70px rgba(32, 37, 43, 0.18);
     --color-border-widget: rgba(0, 54, 38, 0.6);
-    
+    --color-hours-border: #E7E4DF;
+
     --color-status-bg-widget-open: #EDF1EC;
     --color-status-bg-widget-closed: #F9EEE9;
+
+    --color-mint-soft: #d7f5f0;
+
+    /** Modal Styles */
+    --color-modal-event-bg: #fff;
+    --color-modal-icon-close: #bbbbbb;
 }

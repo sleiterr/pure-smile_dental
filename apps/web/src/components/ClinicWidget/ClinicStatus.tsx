@@ -4,8 +4,9 @@ const ClinicStatus = ({ accepting, text }: ClinicStatusProps) => {
   return (
     <div
       className={clsx(
-        "absolute top-3.5 right-3.75 z-2 flex items-center gap-2.5",
+        "flex items-center w-fit max-w-full ml-auto  gap-2.5",
         "rounded-full px-3.25 py-2.25",
+        "mt-3.5 mb-5 mr-3.5",
         accepting
           ? "bg-status-bg-widget-open text-octonary"
           : "bg-status-bg-widget-closed text-nonary",
