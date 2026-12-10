@@ -36,6 +36,7 @@ const ClinicWidget = ({ clinic }: Props) => {
         <OpeningHours
           openingHours={clinic.openingHours}
           phoneHours={clinic.phoneHours}
+          phone={clinic.phone}
         />
       </div>
     </aside>

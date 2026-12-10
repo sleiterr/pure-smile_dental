@@ -48,4 +48,6 @@
     /** Modal Styles */
     --color-modal-event-bg: #fff;
     --color-modal-icon-close: #bbbbbb;
+    --color-icon-close: #F2F8F5;
+    --color-is-today: #4F766A;
 }

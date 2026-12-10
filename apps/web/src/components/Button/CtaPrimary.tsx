@@ -2,7 +2,13 @@ import React from "react";
 import Link from "next/link";
 import clsx from "clsx";
 
-const CtaPrimary = ({ children, href, className, ...rest }: ButtonProps) => {
+const CtaPrimary = ({
+  children,
+  href,
+  className,
+  wrapperClassName,
+  ...rest
+}: ButtonProps) => {
   // Determine if the link is internal (starts with "/" or "#")
   const isInternal = href.startsWith("/") || href.startsWith("#");
 
@@ -17,7 +23,7 @@ const CtaPrimary = ({ children, href, className, ...rest }: ButtonProps) => {
 
   return (
     <>
-      <div className="inline-block">
+      <div className={clsx("inline-block", wrapperClassName)}>
         {isInternal ? (
           <Link href={href} className={classes} {...rest}>
             {children}
@@ -38,6 +44,7 @@ type ButtonProps = {
   children: React.ReactNode;
   href: string;
   className?: string;
+  wrapperClassName?: string;
 } & Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "className">;
 
 {

@@ -6,7 +6,11 @@ import PhoneHoursToday from "./PhoneHoursToday";
 import { CLINIC_INFO_QUERY_RESULT } from "@/sanity/types";
 import { DAY_LABELS } from "./utils";
 
-const OpeningHours = ({ openingHours, phoneHours }: OpeningHoursProps) => {
+const OpeningHours = ({
+  openingHours,
+  phoneHours,
+  phone,
+}: OpeningHoursProps) => {
   return (
     <div className="py-5 px-8">
       <div className="flex items-center gap-3">
@@ -46,7 +50,7 @@ const OpeningHours = ({ openingHours, phoneHours }: OpeningHoursProps) => {
           ))}
         </ul>
       </div>
-      <PhoneHoursToday phoneHours={phoneHours} />
+      <PhoneHoursToday phoneHours={phoneHours} phone={phone} />
     </div>
   );
 };
@@ -56,4 +60,5 @@ export default OpeningHours;
 type OpeningHoursProps = {
   openingHours: NonNullable<CLINIC_INFO_QUERY_RESULT>["openingHours"];
   phoneHours: NonNullable<CLINIC_INFO_QUERY_RESULT>["phoneHours"];
+  phone: NonNullable<CLINIC_INFO_QUERY_RESULT>["phone"];
 };
