@@ -1,5 +1,6 @@
 import { defineQuery } from "next-sanity";
 
+// Queries for fetching home page data from Sanity CMS
 export const HOME_PAGE_QUERY = defineQuery(`
   *[_type == "homePage" && _id == "homePage"][0]{
     heroEyebrow,
@@ -20,6 +21,7 @@ export const HOME_PAGE_QUERY = defineQuery(`
     }
     `);
 
+// Queries for fetching about section data from Sanity CMS
 export const ABOUT_SECTION_QUERY = defineQuery(`
       *[_type == "homePage" && _id == "homePage"][0]{
         aboutImage{
@@ -34,6 +36,7 @@ export const ABOUT_SECTION_QUERY = defineQuery(`
   }
 `);
 
+// Queries for fetching clinic information from Sanity CMS
 export const CLINIC_INFO_QUERY = defineQuery(`
   *[_type == "clinicInfo"][0]{
     name,
@@ -48,3 +51,24 @@ export const CLINIC_INFO_QUERY = defineQuery(`
     phoneHours[]{_key, day, open, close}
   }
 `);
+
+// Queries for fetching the list of services from Sanity CMS
+export const SERVICES_LIST_QUERY = defineQuery(`
+  *[_type == "service" && defined(slug.current) | order(order asc, title asc)[$start...$end]]{
+  _id,
+    title,
+    "slug": slug.current,
+    excerpt,
+    cardImage{
+      ...,
+      asset->{_id, url metadata{lqip}}
+    }
+  },
+  "total": count(*[_type == 'service' && defined(slug.current)])
+`);
+
+// Queries for fetching a single service by its slug from Sanity CMS
+export const SERVICE_BY_SLUG_QUERY = `[_type == "service" && slug.current == $slug][0]{
+_id,
+
+}`;

@@ -1,0 +1,39 @@
+import {structureTool} from 'sanity/structure'
+import {DocumentsIcon, HomeIcon, CaseIcon, ThListIcon} from '@sanity/icons'
+
+const singletonTypes = new Set(['homePage'])
+const serviceTypes = new Set(['services'])
+
+export const structure = structureTool({
+  structure: (S) =>
+    S.list()
+      .title('Content')
+      .items([
+        S.listItem()
+          .title('Pages')
+          .icon(DocumentsIcon)
+          .child(
+            S.list()
+              .title('Pages')
+              .items([
+                S.listItem()
+                  .title('Home Page')
+                  .icon(HomeIcon)
+                  .child(S.document().schemaType('homePage').documentId('homePage')),
+              ]),
+          ),
+
+        S.divider(),
+
+        S.listItem()
+          .title('Service')
+          .icon(CaseIcon)
+          .child(
+            S.list()
+              .title('Service')
+              .items([S.documentTypeListItem('service').title('Service').icon(ThListIcon)]),
+          ),
+      ]),
+})
+
+export {singletonTypes, serviceTypes}
