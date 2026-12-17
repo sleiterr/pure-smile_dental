@@ -15,6 +15,84 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: schema.json
+export type SanityImageAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+};
+
+export type Service = {
+  _id: string;
+  _type: "service";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: string;
+  slug?: Slug;
+  excerpt?: string;
+  cardImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  };
+  order?: number;
+  heroTitle?: string;
+  heroDescription?: string;
+  heroImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  };
+  aboutHeading?: string;
+  aboutText?: string;
+  benefitsHeading?: string;
+  benefits?: Array<{
+    title?: string;
+    description?: string;
+    image?: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      alt?: string;
+      _type: "image";
+    };
+    _type: "benefit";
+    _key: string;
+  }>;
+  expectHeading?: string;
+  expectText?: string;
+};
+
+export type SanityImageCrop = {
+  _type: "sanity.imageCrop";
+  top?: number;
+  bottom?: number;
+  left?: number;
+  right?: number;
+};
+
+export type SanityImageHotspot = {
+  _type: "sanity.imageHotspot";
+  x?: number;
+  y?: number;
+  height?: number;
+  width?: number;
+};
+
+export type Slug = {
+  _type: "slug";
+  current?: string;
+  source?: string;
+};
+
 export type DayHours = {
   _type: "dayHours";
   day?:
@@ -53,13 +131,6 @@ export type ClinicInfo = {
       _key: string;
     } & DayHours
   >;
-};
-
-export type SanityImageAssetReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
 };
 
 export type HomePage = {
@@ -102,22 +173,12 @@ export type HomePage = {
   aboutText?: string;
   aboutListTitle?: string;
   aboutFeatures?: Array<string>;
-};
-
-export type SanityImageCrop = {
-  _type: "sanity.imageCrop";
-  top?: number;
-  bottom?: number;
-  left?: number;
-  right?: number;
-};
-
-export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot";
-  x?: number;
-  y?: number;
-  height?: number;
-  width?: number;
+  servicesSection?: {
+    servicesEyebrow?: string;
+    heading?: string;
+    headingAccent?: string;
+    description?: string;
+  };
 };
 
 export type SanityImagePaletteSwatch = {
@@ -217,19 +278,15 @@ export type Geopoint = {
   alt?: number;
 };
 
-export type Slug = {
-  _type: "slug";
-  current?: string;
-  source?: string;
-};
-
 export type AllSanitySchemaTypes =
-  | DayHours
-  | ClinicInfo
   | SanityImageAssetReference
-  | HomePage
+  | Service
   | SanityImageCrop
   | SanityImageHotspot
+  | Slug
+  | DayHours
+  | ClinicInfo
+  | HomePage
   | SanityImagePaletteSwatch
   | SanityImagePalette
   | SanityImageDimensions
@@ -237,8 +294,7 @@ export type AllSanitySchemaTypes =
   | SanityFileAsset
   | SanityAssetSourceData
   | SanityImageAsset
-  | Geopoint
-  | Slug;
+  | Geopoint;
 
 // Source: ../web/src/sanity/queries.ts
 // Variable: HOME_PAGE_QUERY
@@ -332,6 +388,84 @@ export type CLINIC_INFO_QUERY_RESULT = {
   }> | null;
 } | null;
 
+// Source: ../web/src/sanity/queries.ts
+// Variable: SERVICES_SECTION_QUERY
+// Query: *[_type == "homePage" && _id == "homePage"][0]{  servicesSection{    servicesEyebrow,    heading,    headingAccent,    description  }}
+export type SERVICES_SECTION_QUERY_RESULT = {
+  servicesSection: {
+    servicesEyebrow: string | null;
+    heading: string | null;
+    headingAccent: string | null;
+    description: string | null;
+  } | null;
+} | null;
+
+// Source: ../web/src/sanity/queries.ts
+// Variable: SERVICES_LIST_QUERY
+// Query: {    "items": *[_type == "service" && defined(slug.current)]      | order(order asc, title asc, _id asc)[0...10] {        _id,        title,        "slug": slug.current,        excerpt,        cardImage {          ...,          asset->{_id, url, metadata{lqip}}        }      },    "total": count(*[_type == "service" && defined(slug.current)])  }
+export type SERVICES_LIST_QUERY_RESULT = {
+  items: Array<{
+    _id: string;
+    title: string | null;
+    slug: string | null;
+    excerpt: string | null;
+    cardImage: {
+      asset: {
+        _id: string;
+        url: string | null;
+        metadata: {
+          lqip: string | null;
+        } | null;
+      } | null;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      alt?: string;
+      _type: "image";
+    } | null;
+  }>;
+  total: number;
+};
+
+// Source: ../web/src/sanity/queries.ts
+// Variable: SERVICE_BY_SLUG_QUERY
+// Query: *[_type == "service" && slug.current == $slug][0]{_id,"title": coalesce(heroTitle, title),heroImage,aboutHeading,aboutText,benefitsHeading,benefits[]{_key, title, description, image},expectHeading,expectText}
+export type SERVICE_BY_SLUG_QUERY_RESULT = {
+  _id: string;
+  title: string | null;
+  heroImage: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  } | null;
+  aboutHeading: string | null;
+  aboutText: string | null;
+  benefitsHeading: string | null;
+  benefits: Array<{
+    _key: string;
+    title: string | null;
+    description: string | null;
+    image: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      alt?: string;
+      _type: "image";
+    } | null;
+  }> | null;
+  expectHeading: string | null;
+  expectText: string | null;
+} | null;
+
+// Source: ../web/src/sanity/queries.ts
+// Variable: SERVICE_SLUGS_QUERY
+// Query: *[_type == "service" && defined(slug.current)].slug.current
+export type SERVICE_SLUGS_QUERY_RESULT = Array<string | null>;
+
 // Query TypeMap
 import "@sanity/client";
 declare module "@sanity/client" {
@@ -339,5 +473,9 @@ declare module "@sanity/client" {
     '\n  *[_type == "homePage" && _id == "homePage"][0]{\n    heroEyebrow,\n    heroTitle,\n    heroTitleAccent,\n    heroTitleEnd,\n    heroText,\n    heroImage{\n      ...,\n      asset->{url}\n    },\n    heroPrimaryButton,\n    heroPhone,\n    heroCallButton,\n    heroPhone,\n    heroStatus,\n    \n    }\n    ': HOME_PAGE_QUERY_RESULT;
     '\n      *[_type == "homePage" && _id == "homePage"][0]{\n        aboutImage{\n          ...,\n          asset->{url}\n        },\n        aboutEyebrow,\n        aboutTitle,\n        aboutText,\n    aboutListTitle,\n    aboutFeatures\n  }\n': ABOUT_SECTION_QUERY_RESULT;
     '\n  *[_type == "clinicInfo"][0]{\n    name,\n    address,\n    mapsUrl,\n    phone,\n    email,\n    acceptingPatients,\n    statusOpenText,\n    statusClosedText,\n    openingHours[]{_key, day, open, close},\n    phoneHours[]{_key, day, open, close}\n  }\n': CLINIC_INFO_QUERY_RESULT;
+    '*[_type == "homePage" && _id == "homePage"][0]{\n  servicesSection{\n    servicesEyebrow,\n    heading,\n    headingAccent,\n    description\n  }\n}': SERVICES_SECTION_QUERY_RESULT;
+    '\n  {\n    "items": *[_type == "service" && defined(slug.current)]\n      | order(order asc, title asc, _id asc)[0...10] {\n        _id,\n        title,\n        "slug": slug.current,\n        excerpt,\n        cardImage {\n          ...,\n          asset->{_id, url, metadata{lqip}}\n        }\n      },\n    "total": count(*[_type == "service" && defined(slug.current)])\n  }\n': SERVICES_LIST_QUERY_RESULT;
+    '*[_type == "service" && slug.current == $slug][0]{\n_id,\n"title": coalesce(heroTitle, title),\nheroImage,\naboutHeading,\naboutText,\nbenefitsHeading,\nbenefits[]{_key, title, description, image},\nexpectHeading,\nexpectText\n}': SERVICE_BY_SLUG_QUERY_RESULT;
+    '\n  *[_type == "service" && defined(slug.current)].slug.current\n': SERVICE_SLUGS_QUERY_RESULT;
   }
 }

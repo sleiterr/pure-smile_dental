@@ -27,6 +27,9 @@
 
     --color-hero-span-bg: #d7f5f0;
 
+    /** Section background color */
+    --color-section-bg: #F4FAF8;
+
     /** cta-colors */
     --color-cta-primary: #00BA8E;
     --color-cta-primary-hover: #1AC9A0;

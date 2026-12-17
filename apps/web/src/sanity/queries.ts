@@ -52,23 +52,50 @@ export const CLINIC_INFO_QUERY = defineQuery(`
   }
 `);
 
+// Queries for fetching the services section from Sanity CMS
+export const SERVICES_SECTION_QUERY =
+  defineQuery(`*[_type == "homePage" && _id == "homePage"][0]{
+  servicesSection{
+    servicesEyebrow,
+    heading,
+    headingAccent,
+    description
+  }
+}`);
+
 // Queries for fetching the list of services from Sanity CMS
 export const SERVICES_LIST_QUERY = defineQuery(`
-  *[_type == "service" && defined(slug.current) | order(order asc, title asc)[$start...$end]]{
-  _id,
-    title,
-    "slug": slug.current,
-    excerpt,
-    cardImage{
-      ...,
-      asset->{_id, url metadata{lqip}}
-    }
-  },
-  "total": count(*[_type == 'service' && defined(slug.current)])
+  {
+    "items": *[_type == "service" && defined(slug.current)]
+      | order(order asc, title asc, _id asc)[0...10] {
+        _id,
+        title,
+        "slug": slug.current,
+        excerpt,
+        cardImage {
+          ...,
+          asset->{_id, url, metadata{lqip}}
+        }
+      },
+    "total": count(*[_type == "service" && defined(slug.current)])
+  }
 `);
 
 // Queries for fetching a single service by its slug from Sanity CMS
-export const SERVICE_BY_SLUG_QUERY = `[_type == "service" && slug.current == $slug][0]{
+export const SERVICE_BY_SLUG_QUERY =
+  defineQuery(`*[_type == "service" && slug.current == $slug][0]{
 _id,
+"title": coalesce(heroTitle, title),
+heroImage,
+aboutHeading,
+aboutText,
+benefitsHeading,
+benefits[]{_key, title, description, image},
+expectHeading,
+expectText
+}`);
 
-}`;
+// Queries for fetching all service slugs from Sanity CMS
+export const SERVICE_SLUGS_QUERY = defineQuery(`
+  *[_type == "service" && defined(slug.current)].slug.current
+`);

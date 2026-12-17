@@ -4,7 +4,7 @@ import {HomeIcon} from '@sanity/icons'
 const sectionGrups = [
   ['hero', 'Hero'],
   ['about', 'About'],
-  ['promo', 'Promo'],
+  ['service', 'Service'],
   ['seo', 'SEO'],
 ]
 
@@ -192,6 +192,42 @@ export const homePageType = defineType({
         }),
       ],
       validation: (Rule) => Rule.max(8),
+    }),
+
+    //! Services Section
+    defineField({
+      name: 'servicesSection',
+      title: 'Services Section',
+      type: 'object',
+      group: 'service',
+      fields: [
+        defineField({
+          name: 'servicesEyebrow',
+          title: 'Services Eyebrow',
+          type: 'string',
+        }),
+
+        defineField({
+          name: 'heading',
+          title: 'Heading',
+          type: 'string',
+          description: 'Main part, e.g. "Dental Care For Every Stage of',
+        }),
+
+        defineField({
+          name: 'headingAccent',
+          title: 'Heading Accent',
+          type: 'string',
+          description: 'Highlighted part, e.g. "Your Smile"',
+        }),
+
+        defineField({
+          name: 'description',
+          title: 'Description',
+          type: 'text',
+          rows: 3,
+        }),
+      ],
     }),
   ],
 })
