@@ -1,5 +1,6 @@
 import Eyebrow from "../ui/Eyebrow";
 import SectionPage from "@/components/Section/Section";
+import ServicesCard from "./ServicesCard";
 import { ToothIcon } from "../icons/icons";
 
 import {
@@ -7,15 +8,10 @@ import {
   SERVICES_SECTION_QUERY_RESULT,
 } from "@/sanity/types";
 
-export type ServicesSectionProps = {
-  data: SERVICES_LIST_QUERY_RESULT;
-  section: SERVICES_SECTION_QUERY_RESULT;
-};
-
 const Services = ({ data, section }: ServicesSectionProps) => {
   return (
-    <SectionPage classSection="bg-section-bg">
-      <div className="flex flex-col items-center">
+    <SectionPage classSection="bg-section-bg" className="flex-col w-full">
+      <div className="flex flex-col items-center mb-10">
         {/* Eyebrow */}
         <Eyebrow icon={<ToothIcon className="text-icon w-5 h-5" />}>
           {section?.servicesSection?.servicesEyebrow}
@@ -32,8 +28,18 @@ const Services = ({ data, section }: ServicesSectionProps) => {
           {section?.servicesSection?.description}
         </p>
       </div>
+      <ServicesCard items={data.items} />
+      <div className=""></div>
     </SectionPage>
   );
 };
 
 export default Services;
+
+export type ServicesSectionProps = {
+  data: SERVICES_LIST_QUERY_RESULT;
+  section: SERVICES_SECTION_QUERY_RESULT;
+  items: SERVICES_LIST_QUERY_RESULT["items"];
+  totalpages: number;
+  page: number;
+};

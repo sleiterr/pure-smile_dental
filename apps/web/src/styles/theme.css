@@ -53,4 +53,7 @@
     --color-modal-icon-close: #bbbbbb;
     --color-icon-close: #F2F8F5;
     --color-is-today: #4F766A;
+
+    /** Services Styles */
+    --shadow-card: 0 14px 40px 0 rgb(68 55 47 / 0.09);
 }
