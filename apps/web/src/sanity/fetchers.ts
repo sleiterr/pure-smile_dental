@@ -60,19 +60,19 @@ export async function getServiceBySlugData(slug: string) {
 
 //! Fetchers for Services List
 export async function getServicesData(page = 1, pageSize = 3) {
-  const start = (page - 1) * pageSize;
-  const end = start + pageSize;
-
   const { data } = await sanityFetch({
     query: SERVICES_LIST_QUERY,
-    params: { start, end },
   });
 
   const { items, total } = data as SERVICES_LIST_QUERY_RESULT;
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const currentPage = Math.min(page, totalPages);
+  const start = (currentPage - 1) * pageSize;
 
   return {
-    items,
+    items: items.slice(start, start + pageSize),
     total,
-    totalPage: Math.max(1, Math.ceil(total / pageSize)),
+    totalPages,
+    currentPage,
   };
 }

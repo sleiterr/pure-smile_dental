@@ -20,7 +20,7 @@ const PAGE_SIZE = 3;
 
 const toValidPage = (value?: string) => {
   const n = Number(value ?? 1);
-  return Number.isNaN(n) && n >= 1 ? n : 1;
+  return Number.isSafeInteger(n) && n >= 1 ? n : 1;
 };
 
 export default async function HomePage({ searchParams }: HomePageProps) {

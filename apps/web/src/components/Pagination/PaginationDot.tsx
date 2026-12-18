@@ -1,6 +1,6 @@
 "use client";
 
-import { Circle, Dot } from "lucide-react";
+import { cn } from "@/libs/utils";
 
 type PaginationDotProps = {
   page: number;
@@ -15,14 +15,14 @@ const PaginationDot = ({ page, isActive, onClick }: PaginationDotProps) => {
       onClick={() => onClick(page)}
       aria-label={`Go to page ${page}`}
       aria-current={isActive ? "page" : undefined}
-      className="cursor-pointer transition-transform duration-200 hover:scale-110"
-    >
-      {isActive ? (
-        <Circle className="text-2xl md:text-base scale-125 text-dot-active transition-all duration-200" />
-      ) : (
-        <Dot className="text-xl md:text-xl text-dot-inactive opacity-70 transition-all duration-200 hover:opacity-100" />
+      className={cn(
+        "h-2.25 cursor-pointer rounded-full transition-[width,background-color] duration-180 ease-in-out",
+
+        isActive
+          ? "w-7 bg-dot-active"
+          : "w-2.25 bg-dot-inactive hover:bg-dot-inactive-hover",
       )}
-    </button>
+    ></button>
   );
 };
 

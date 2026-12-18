@@ -402,7 +402,7 @@ export type SERVICES_SECTION_QUERY_RESULT = {
 
 // Source: ../web/src/sanity/queries.ts
 // Variable: SERVICES_LIST_QUERY
-// Query: {    "items": *[_type == "service" && defined(slug.current)]      | order(order asc, title asc, _id asc)[0...10] {        _id,        title,        "slug": slug.current,        excerpt,        cardImage {          ...,          asset->{_id, url, metadata{lqip}}        }      },    "total": count(*[_type == "service" && defined(slug.current)])  }
+// Query: {    "items": *[_type == "service" && defined(slug.current)]      | order(order asc, title asc, _id asc) {        _id,        title,        "slug": slug.current,        excerpt,        cardImage {          ...,          asset->{_id, url, metadata{lqip}}        }      },    "total": count(*[_type == "service" && defined(slug.current)])  }
 export type SERVICES_LIST_QUERY_RESULT = {
   items: Array<{
     _id: string;
@@ -474,7 +474,7 @@ declare module "@sanity/client" {
     '\n      *[_type == "homePage" && _id == "homePage"][0]{\n        aboutImage{\n          ...,\n          asset->{url}\n        },\n        aboutEyebrow,\n        aboutTitle,\n        aboutText,\n    aboutListTitle,\n    aboutFeatures\n  }\n': ABOUT_SECTION_QUERY_RESULT;
     '\n  *[_type == "clinicInfo"][0]{\n    name,\n    address,\n    mapsUrl,\n    phone,\n    email,\n    acceptingPatients,\n    statusOpenText,\n    statusClosedText,\n    openingHours[]{_key, day, open, close},\n    phoneHours[]{_key, day, open, close}\n  }\n': CLINIC_INFO_QUERY_RESULT;
     '*[_type == "homePage" && _id == "homePage"][0]{\n  servicesSection{\n    servicesEyebrow,\n    heading,\n    headingAccent,\n    description\n  }\n}': SERVICES_SECTION_QUERY_RESULT;
-    '\n  {\n    "items": *[_type == "service" && defined(slug.current)]\n      | order(order asc, title asc, _id asc)[0...10] {\n        _id,\n        title,\n        "slug": slug.current,\n        excerpt,\n        cardImage {\n          ...,\n          asset->{_id, url, metadata{lqip}}\n        }\n      },\n    "total": count(*[_type == "service" && defined(slug.current)])\n  }\n': SERVICES_LIST_QUERY_RESULT;
+    '\n  {\n    "items": *[_type == "service" && defined(slug.current)]\n      | order(order asc, title asc, _id asc) {\n        _id,\n        title,\n        "slug": slug.current,\n        excerpt,\n        cardImage {\n          ...,\n          asset->{_id, url, metadata{lqip}}\n        }\n      },\n    "total": count(*[_type == "service" && defined(slug.current)])\n  }\n': SERVICES_LIST_QUERY_RESULT;
     '*[_type == "service" && slug.current == $slug][0]{\n_id,\n"title": coalesce(heroTitle, title),\nheroImage,\naboutHeading,\naboutText,\nbenefitsHeading,\nbenefits[]{_key, title, description, image},\nexpectHeading,\nexpectText\n}': SERVICE_BY_SLUG_QUERY_RESULT;
     '\n  *[_type == "service" && defined(slug.current)].slug.current\n': SERVICE_SLUGS_QUERY_RESULT;
   }

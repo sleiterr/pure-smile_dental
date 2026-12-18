@@ -2,11 +2,10 @@ import Eyebrow from "../ui/Eyebrow";
 import SectionPage from "@/components/Section/Section";
 import ServicesCard from "./ServicesCard";
 import { ToothIcon } from "../icons/icons";
+import Pagination from "../Pagination/Pagination";
 
-import {
-  SERVICES_LIST_QUERY_RESULT,
-  SERVICES_SECTION_QUERY_RESULT,
-} from "@/sanity/types";
+import type { SERVICES_SECTION_QUERY_RESULT } from "@/sanity/types";
+import type { getServicesData } from "@/sanity/fetchers";
 
 const Services = ({ data, section }: ServicesSectionProps) => {
   return (
@@ -29,7 +28,11 @@ const Services = ({ data, section }: ServicesSectionProps) => {
         </p>
       </div>
       <ServicesCard items={data.items} />
-      <div className=""></div>
+      <Pagination
+        currentPage={data.currentPage}
+        totalPages={data.totalPages}
+        pageParam="servicesPage"
+      />
     </SectionPage>
   );
 };
@@ -37,9 +40,6 @@ const Services = ({ data, section }: ServicesSectionProps) => {
 export default Services;
 
 export type ServicesSectionProps = {
-  data: SERVICES_LIST_QUERY_RESULT;
+  data: Awaited<ReturnType<typeof getServicesData>>;
   section: SERVICES_SECTION_QUERY_RESULT;
-  items: SERVICES_LIST_QUERY_RESULT["items"];
-  totalpages: number;
-  page: number;
 };

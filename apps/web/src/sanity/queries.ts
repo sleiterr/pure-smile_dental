@@ -67,7 +67,7 @@ export const SERVICES_SECTION_QUERY =
 export const SERVICES_LIST_QUERY = defineQuery(`
   {
     "items": *[_type == "service" && defined(slug.current)]
-      | order(order asc, title asc, _id asc)[0...10] {
+      | order(order asc, title asc, _id asc) {
         _id,
         title,
         "slug": slug.current,

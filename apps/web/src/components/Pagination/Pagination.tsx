@@ -1,47 +1,56 @@
-import React from "react";
+"use client";
+
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import PaginationDot from "./PaginationDot";
 
 const Pagination = ({
   currentPage,
-  totalPage,
-  setCurrentPage,
-  setDirection,
-  rightIcon,
-  leftIcon,
-  buttonClass = "",
-  containerClass = "",
+  totalPages,
+  pageParam,
 }: PaginationProps) => {
-  const prev = () => {
-    if (currentPage > 1) {
-      setCurrentPage(currentPage - 1);
-      setDirection?.(-1);
+  // Initialize router, pathname, and search params for pagination handling
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  // Function to update the current page in the URL query parameters
+  const setCurrentPage = (page: number) => {
+    if (page === currentPage) return;
+
+    // Create a new URLSearchParams object based on the current search parameters
+    const params = new URLSearchParams(searchParams.toString());
+
+    // if statement to handle page number logic
+    if (page <= 1) {
+      params.delete(pageParam);
+    } else {
+      params.set(pageParam, String(page));
     }
+
+    // constante to hold the query string for the updated URL
+    // toString use for converting the URLSearchParams object to a query string
+    const queryString = params.toString();
+    router.push(queryString ? `${pathname}?${queryString}` : pathname, {
+      scroll: false,
+    });
   };
 
-  const next = () => {
-    if (currentPage < totalPage) {
-      setCurrentPage(currentPage + 1);
-      setDirection?.(1);
-    }
-  };
+  // Don't render pagination if there's only one page
+  if (totalPages <= 1) return null;
 
   return (
-    <div
-      className={`flex items-center justify-center gap-6 mt-8 ${containerClass}`}
-    >
-      <button
-        className={` ${buttonClass}`}
-        onClick={prev}
-        disabled={currentPage === 1}
-      >
-        {leftIcon || "Prev"}
-      </button>
-      <button
-        className={` ${buttonClass}`}
-        onClick={next}
-        disabled={currentPage === totalPage}
-      >
-        {rightIcon || "Next"}
-      </button>
+    <div className="mt-10 flex justify-center gap-3">
+      {Array.from({ length: totalPages }, (_, index) => {
+        const page = index + 1;
+        return (
+          <PaginationDot
+            key={page}
+            page={page}
+            isActive={page === currentPage}
+            onClick={() => setCurrentPage(page)}
+          />
+        );
+      })}
     </div>
   );
 };
@@ -50,11 +59,6 @@ export default Pagination;
 
 type PaginationProps = {
   currentPage: number;
-  totalPage: number;
-  setCurrentPage: (page: number) => void;
-  setDirection?: (direction: number) => void;
-  rightIcon?: React.ReactNode;
-  leftIcon?: React.ReactNode;
-  buttonClass?: string;
-  containerClass?: string;
+  totalPages: number;
+  pageParam: string;
 };
