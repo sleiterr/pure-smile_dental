@@ -40,19 +40,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     <main>
       <Hero data={homePage} clinic={clinic} />
       <About data={aboutSection} />
-      <pre className="bg-black p-2 text-xs text-white">
-        {JSON.stringify(
-          {
-            total: services.total,
-            totalPages: services.totalPages,
-            itemsLength: services.items.length,
-            page,
-            slugs: services.items.map((i) => i.slug),
-          },
-          null,
-          2,
-        )}
-      </pre>
+      <pre className="bg-black p-2 text-xs text-white"></pre>
       <Services data={services} section={servicesSection} />
     </main>
   );
