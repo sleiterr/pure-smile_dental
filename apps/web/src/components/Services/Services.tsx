@@ -27,12 +27,14 @@ const Services = ({ data, section }: ServicesSectionProps) => {
           {section?.servicesSection?.description}
         </p>
       </div>
-      <ServicesCard items={data.items} />
       <Pagination
         currentPage={data.currentPage}
         totalPages={data.totalPages}
         pageParam="servicesPage"
-      />
+        controlsClassName="gap-10"
+      >
+        <ServicesCard items={data.items} />
+      </Pagination>
     </SectionPage>
   );
 };

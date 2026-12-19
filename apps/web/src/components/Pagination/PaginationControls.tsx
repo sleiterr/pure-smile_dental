@@ -1,14 +1,28 @@
-import React from "react";
+import { ChevronRight } from "lucide-react";
+import { cn } from "@/libs/utils";
+
+const arrowButton = cn(
+  "group relative grid size-11 place-items-center rounded-full",
+  // Circle background effect for the arrow button
+  "before:absolute before:inset-0 before:rounded-full before:bg-quaternary/10",
+  "before:scale-50 before:opacity-0 before:transition-all before:duration-200",
+  "hover:before:scale-100 hover:before:opacity-100",
+  // Active state effect for the arrow button
+  "active:before:scale-125 active:before:bg-quaternary/20",
+  // Disabled state effect for the arrow button
+  "disabled:pointer-events-none disabled:opacity-40",
+);
 
 const PaginationControls = ({
   currentPage,
-  totalPage,
+  totalPages,
   setCurrentPage,
   setDirection,
   rightIcon,
   leftIcon,
   buttonClass = "",
   containerClass = "",
+  children,
 }: PaginationProps) => {
   const prev = () => {
     if (currentPage > 1) {
@@ -18,7 +32,7 @@ const PaginationControls = ({
   };
 
   const next = () => {
-    if (currentPage < totalPage) {
+    if (currentPage < totalPages) {
       setCurrentPage(currentPage + 1);
       setDirection?.(1);
     }
@@ -26,21 +40,34 @@ const PaginationControls = ({
 
   return (
     <div
-      className={`flex items-center justify-center gap-6 mt-8 ${containerClass}`}
+      className={cn("flex items-center justify-center gap-6", containerClass)}
     >
       <button
-        className={` ${buttonClass}`}
+        className={`${arrowButton} ${buttonClass}`}
         onClick={prev}
         disabled={currentPage === 1}
+        aria-label="Previous page"
       >
-        {leftIcon || "Prev"}
+        {leftIcon || (
+          <ChevronRight
+            size={28}
+            className="relative text-septenary transition-transform duration-200 group-hover:-translate-x-0.5 group-active:scale-90 rotate-180 cursor-pointer"
+          />
+        )}
       </button>
+      {children}
       <button
-        className={` ${buttonClass}`}
+        className={`${arrowButton} ${buttonClass}`}
         onClick={next}
-        disabled={currentPage === totalPage}
+        disabled={currentPage === totalPages}
+        aria-label="Next page"
       >
-        {rightIcon || "Next"}
+        {rightIcon || (
+          <ChevronRight
+            size={28}
+            className="relative text-septenary transition-transform duration-200 group-hover:translate-x-0.5 group-active:scale-90 cursor-pointer"
+          />
+        )}
       </button>
     </div>
   );
@@ -50,11 +77,12 @@ export default PaginationControls;
 
 type PaginationProps = {
   currentPage: number;
-  totalPage: number;
+  totalPages: number;
   setCurrentPage: (page: number) => void;
   setDirection?: (direction: number) => void;
   rightIcon?: React.ReactNode;
   leftIcon?: React.ReactNode;
-  buttonClass?: string;
   containerClass?: string;
+  children?: React.ReactNode;
+  buttonClass?: string;
 };

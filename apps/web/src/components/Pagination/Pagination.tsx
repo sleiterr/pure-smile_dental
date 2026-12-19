@@ -1,5 +1,6 @@
 "use client";
 
+import PaginationControls from "../Pagination/PaginationControls";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import PaginationDot from "./PaginationDot";
 
@@ -7,6 +8,8 @@ const Pagination = ({
   currentPage,
   totalPages,
   pageParam,
+  children,
+  controlsClassName,
 }: PaginationProps) => {
   // Initialize router, pathname, and search params for pagination handling
   const router = useRouter();
@@ -35,23 +38,33 @@ const Pagination = ({
     });
   };
 
-  // Don't render pagination if there's only one page
-  if (totalPages <= 1) return null;
+  //! Don't render pagination if there's only one page
+  if (totalPages <= 1) return <>{children}</>;
 
   return (
-    <div className="mt-10 flex justify-center gap-3">
-      {Array.from({ length: totalPages }, (_, index) => {
-        const page = index + 1;
-        return (
-          <PaginationDot
-            key={page}
-            page={page}
-            isActive={page === currentPage}
-            onClick={() => setCurrentPage(page)}
-          />
-        );
-      })}
-    </div>
+    <>
+      <PaginationControls
+        currentPage={currentPage}
+        totalPages={totalPages}
+        setCurrentPage={setCurrentPage}
+        containerClass={controlsClassName}
+      >
+        {children}
+      </PaginationControls>
+      <div className="mt-10 flex justify-center gap-3">
+        {Array.from({ length: totalPages }, (_, index) => {
+          const page = index + 1;
+          return (
+            <PaginationDot
+              key={page}
+              page={page}
+              isActive={page === currentPage}
+              onClick={() => setCurrentPage(page)}
+            />
+          );
+        })}
+      </div>
+    </>
   );
 };
 
@@ -61,4 +74,6 @@ type PaginationProps = {
   currentPage: number;
   totalPages: number;
   pageParam: string;
+  children: React.ReactNode;
+  controlsClassName?: string;
 };
