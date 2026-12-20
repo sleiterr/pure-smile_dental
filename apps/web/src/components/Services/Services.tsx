@@ -3,13 +3,25 @@ import SectionPage from "@/components/Section/Section";
 import ServicesCard from "./ServicesCard";
 import { ToothIcon } from "../icons/icons";
 import Pagination from "../Pagination/Pagination";
+import EmergencyBanner from "../Emergency Banner/EmergencyBanner";
 
-import type { SERVICES_SECTION_QUERY_RESULT } from "@/sanity/types";
+import type {
+  EMERGENCY_BANNER_QUERY_RESULT,
+  SERVICES_SECTION_QUERY_RESULT,
+} from "@/sanity/types";
 import type { getServicesData } from "@/sanity/fetchers";
 
-const Services = ({ data, section }: ServicesSectionProps) => {
+const Services = ({
+  data,
+  section,
+  emergencySection,
+  callLable,
+}: ServicesSectionProps) => {
   return (
-    <SectionPage classSection="bg-section-bg" className="flex-col w-full">
+    <SectionPage
+      classSection="relative bg-section-bg"
+      className="flex-col w-full py-30"
+    >
       <div className="flex flex-col items-center mb-10">
         {/* Eyebrow */}
         <Eyebrow icon={<ToothIcon className="text-icon w-5 h-5" />}>
@@ -35,6 +47,9 @@ const Services = ({ data, section }: ServicesSectionProps) => {
       >
         <ServicesCard items={data.items} />
       </Pagination>
+      {emergencySection && (
+        <EmergencyBanner data={emergencySection} callLable={callLable} />
+      )}
     </SectionPage>
   );
 };
@@ -44,4 +59,6 @@ export default Services;
 export type ServicesSectionProps = {
   data: Awaited<ReturnType<typeof getServicesData>>;
   section: SERVICES_SECTION_QUERY_RESULT;
+  emergencySection: EMERGENCY_BANNER_QUERY_RESULT;
+  callLable?: string | null;
 };

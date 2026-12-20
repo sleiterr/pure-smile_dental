@@ -5,7 +5,7 @@ const sectionGrups = [
   ['hero', 'Hero'],
   ['about', 'About'],
   ['service', 'Service'],
-  ['seo', 'SEO'],
+  ['emergency', 'Emergency Banner'],
 ]
 
 const groups = sectionGrups.map(([name, title]) => ({name, title}))
@@ -226,6 +226,50 @@ export const homePageType = defineType({
           title: 'Description',
           type: 'text',
           rows: 3,
+        }),
+      ],
+    }),
+
+    //! Emergency Banner
+    defineField({
+      name: 'emergencyBanner',
+      title: 'Emergency Banner',
+      type: 'object',
+      group: 'emergency',
+      fields: [
+        defineField({
+          name: 'eyebrow',
+          type: 'string',
+          description: 'e.g. "URGENT DENTAL CARE"',
+        }),
+
+        defineField({
+          name: 'title',
+          type: 'string',
+          description: 'e.g. "Need Emergency Dental Care?"',
+        }),
+
+        defineField({
+          name: 'text',
+          type: 'text',
+          rows: 2,
+        }),
+
+        defineField({
+          name: 'callLabel',
+          type: 'string',
+          description: 'e.g "Call us"',
+        }),
+        defineField({
+          name: 'linkLabel',
+          type: 'string',
+          description: 'e.g. "Learn More"',
+        }),
+
+        defineField({
+          name: 'linkUrl',
+          type: 'string',
+          description: 'Internal path, e.g. /emergency',
         }),
       ],
     }),

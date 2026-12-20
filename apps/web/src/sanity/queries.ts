@@ -98,4 +98,16 @@ expectText
 // Queries for fetching all service slugs from Sanity CMS
 export const SERVICE_SLUGS_QUERY = defineQuery(`
   *[_type == "service" && defined(slug.current)].slug.current
+  `);
+
+// Queries for fetching the emergency banner from Sanity CMS
+export const EMERGENCY_BANNER_QUERY = defineQuery(`
+  *[_type == "homePage" && _id == 'homePage'][0].emergencyBanner {
+    eyebrow,
+    title,
+    text,
+    callLabel,
+    linkLabel,
+    linkUrl
+  }
 `);

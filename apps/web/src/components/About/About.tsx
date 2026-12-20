@@ -15,15 +15,15 @@ const About = ({ data }: AboutSectionProps) => {
   const paragraf = data?.aboutText?.split(/\n\s*\n/).filter(Boolean) ?? [];
 
   return (
-    <SectionPage id="about" className="grid grid-cols-2 gap-16 py-56!">
+    <SectionPage id="about" className="grid grid-cols-[1fr_1fr] gap-12 py-56">
       {imageUrl && (
-        <div className="mt-16">
+        <div className="relative mt-16 w-full max-w-[620px] aspect-[620/560]">
           <Image
             src={imageUrl}
             alt="About Image"
-            width={680}
-            height={400}
-            className="rounded-xl"
+            fill
+            sizes="(max-width: 620px) 100vw, 620px"
+            className="rounded-xl object-cover"
           />
         </div>
       )}

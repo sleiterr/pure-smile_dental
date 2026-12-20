@@ -179,6 +179,14 @@ export type HomePage = {
     headingAccent?: string;
     description?: string;
   };
+  emergencyBanner?: {
+    eyebrow?: string;
+    title?: string;
+    text?: string;
+    callLabel?: string;
+    linkLabel?: string;
+    linkUrl?: string;
+  };
 };
 
 export type SanityImagePaletteSwatch = {
@@ -466,6 +474,18 @@ export type SERVICE_BY_SLUG_QUERY_RESULT = {
 // Query: *[_type == "service" && defined(slug.current)].slug.current
 export type SERVICE_SLUGS_QUERY_RESULT = Array<string | null>;
 
+// Source: ../web/src/sanity/queries.ts
+// Variable: EMERGENCY_BANNER_QUERY
+// Query: *[_type == "homePage" && _id == 'homePage'][0].emergencyBanner {    eyebrow,    title,    text,    callLabel,    linkLabel,    linkUrl  }
+export type EMERGENCY_BANNER_QUERY_RESULT = {
+  eyebrow: string | null;
+  title: string | null;
+  text: string | null;
+  callLabel: string | null;
+  linkLabel: string | null;
+  linkUrl: string | null;
+} | null;
+
 // Query TypeMap
 import "@sanity/client";
 declare module "@sanity/client" {
@@ -476,6 +496,7 @@ declare module "@sanity/client" {
     '*[_type == "homePage" && _id == "homePage"][0]{\n  servicesSection{\n    servicesEyebrow,\n    heading,\n    headingAccent,\n    description\n  }\n}': SERVICES_SECTION_QUERY_RESULT;
     '\n  {\n    "items": *[_type == "service" && defined(slug.current)]\n      | order(order asc, title asc, _id asc) {\n        _id,\n        title,\n        "slug": slug.current,\n        excerpt,\n        cardImage {\n          ...,\n          asset->{_id, url, metadata{lqip}}\n        }\n      },\n    "total": count(*[_type == "service" && defined(slug.current)])\n  }\n': SERVICES_LIST_QUERY_RESULT;
     '*[_type == "service" && slug.current == $slug][0]{\n_id,\n"title": coalesce(heroTitle, title),\nheroImage,\naboutHeading,\naboutText,\nbenefitsHeading,\nbenefits[]{_key, title, description, image},\nexpectHeading,\nexpectText\n}': SERVICE_BY_SLUG_QUERY_RESULT;
-    '\n  *[_type == "service" && defined(slug.current)].slug.current\n': SERVICE_SLUGS_QUERY_RESULT;
+    '\n  *[_type == "service" && defined(slug.current)].slug.current\n  ': SERVICE_SLUGS_QUERY_RESULT;
+    "\n  *[_type == \"homePage\" && _id == 'homePage'][0].emergencyBanner {\n    eyebrow,\n    title,\n    text,\n    callLabel,\n    linkLabel,\n    linkUrl\n  }\n": EMERGENCY_BANNER_QUERY_RESULT;
   }
 }

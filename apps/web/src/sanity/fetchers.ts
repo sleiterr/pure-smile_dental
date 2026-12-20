@@ -7,6 +7,7 @@ import {
   SERVICE_BY_SLUG_QUERY,
   SERVICES_LIST_QUERY,
   SERVICES_SECTION_QUERY,
+  EMERGENCY_BANNER_QUERY,
 } from "@/sanity/queries";
 import type {
   HOME_PAGE_QUERY_RESULT,
@@ -15,6 +16,7 @@ import type {
   SERVICE_BY_SLUG_QUERY_RESULT,
   SERVICES_LIST_QUERY_RESULT,
   SERVICES_SECTION_QUERY_RESULT,
+  EMERGENCY_BANNER_QUERY_RESULT,
 } from "@/sanity/types";
 
 //! Fetchers for Hero Section
@@ -75,4 +77,12 @@ export async function getServicesData(page = 1, pageSize = 3) {
     totalPages,
     currentPage,
   };
+}
+
+//! Fetchers for Emergency Banner Section
+export async function getEmergencySectionData() {
+  const { data: emergencySectionData } = await sanityFetch({
+    query: EMERGENCY_BANNER_QUERY,
+  });
+  return emergencySectionData as EMERGENCY_BANNER_QUERY_RESULT;
 }

@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import clsx from "clsx";
+import { cn } from "@/libs/utils";
 
 const CtaPrimary = ({
   children,
@@ -12,7 +12,7 @@ const CtaPrimary = ({
   // Determine if the link is internal (starts with "/" or "#")
   const isInternal = href.startsWith("/") || href.startsWith("#");
 
-  const classes = clsx(
+  const classes = cn(
     "relative z-10 flex items-center justify-center gap-2 bg-cta-primary",
     "py-4 px-8 md:py-4 md:px-12 cursor-pointer rounded-[12px]",
     "font-medium text-secondary text-base",
@@ -23,7 +23,7 @@ const CtaPrimary = ({
 
   return (
     <>
-      <div className={clsx("inline-block", wrapperClassName)}>
+      <div className={cn("inline-block", wrapperClassName)}>
         {isInternal ? (
           <Link href={href} className={classes} {...rest}>
             {children}

@@ -59,4 +59,8 @@
     --color-dot-active: #003626;
     --color-dot-inactive: color(srgb 0 0.2118 0.149 / 0.2);
     --color-dot-inactive-hover: #D7F5F0;
+
+    /** Emergency Banner Styles */
+    --color-emergency-banner: #003626;
+    --color-accent: #00ba8e;
 }

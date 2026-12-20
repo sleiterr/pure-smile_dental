@@ -1,6 +1,7 @@
 import Hero from "@/components/Hero/Hero";
 import About from "@/components/About/About";
 import Services from "@/components/Services/Services";
+import WhyChooseUs from "@/components/why-choose-us/WhyChooseUs";
 
 import {
   getHomePageData,
@@ -8,6 +9,7 @@ import {
   getClinicInfoData,
   getServicesData,
   getServicesSectionData,
+  getEmergencySectionData,
 } from "@/sanity/fetchers";
 
 type HomePageProps = {
@@ -27,21 +29,33 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   const params = await searchParams;
   const page = toValidPage(params?.servicesPage);
 
-  const [homePage, aboutSection, clinic, services, servicesSection] =
-    await Promise.all([
-      getHomePageData(),
-      getAboutSectionData(),
-      getClinicInfoData(),
-      getServicesData(page, PAGE_SIZE),
-      getServicesSectionData(),
-    ]);
+  const [
+    homePage,
+    aboutSection,
+    clinic,
+    services,
+    servicesSection,
+    emergencySection,
+  ] = await Promise.all([
+    getHomePageData(),
+    getAboutSectionData(),
+    getClinicInfoData(),
+    getServicesData(page, PAGE_SIZE),
+    getServicesSectionData(),
+    getEmergencySectionData(),
+  ]);
 
   return (
     <main>
       <Hero data={homePage} clinic={clinic} />
       <About data={aboutSection} />
-      <pre className="bg-black p-2 text-xs text-white"></pre>
-      <Services data={services} section={servicesSection} />
+      <Services
+        data={services}
+        section={servicesSection}
+        emergencySection={emergencySection}
+        callLable={homePage?.heroPhone}
+      />
+      <WhyChooseUs />
     </main>
   );
 }
