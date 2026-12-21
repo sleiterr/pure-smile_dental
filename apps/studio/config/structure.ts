@@ -33,6 +33,9 @@ export const structure = structureTool({
               .title('Service')
               .items([S.documentTypeListItem('service').title('Service').icon(ThListIcon)]),
           ),
+
+        S.divider(),
+        S.documentTypeListItem('clinicInfo').title('Clinic Info'),
       ]),
 })
 

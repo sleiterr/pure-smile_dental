@@ -7,6 +7,7 @@ const CtaPrimary = ({
   href,
   className,
   wrapperClassName,
+  variant = "primary",
   ...rest
 }: ButtonProps) => {
   // Determine if the link is internal (starts with "/" or "#")
@@ -21,15 +22,25 @@ const CtaPrimary = ({
     className,
   );
 
+  const textClasses = cn(
+    "group inline-flex items-center gap-2 cursor-pointer",
+    "font-medium text-sm text-secondary",
+    "transition-[color,transform] duration-300 ease-in-out",
+    "hover:text-quaternary active:scale-95",
+    className,
+  );
+
+  const finalClasses = variant === "text" ? textClasses : classes;
+
   return (
     <>
       <div className={cn("inline-block", wrapperClassName)}>
         {isInternal ? (
-          <Link href={href} className={classes} {...rest}>
+          <Link href={href} className={finalClasses} {...rest}>
             {children}
           </Link>
         ) : (
-          <a href={href} className={classes} {...rest}>
+          <a href={href} className={finalClasses} {...rest}>
             {children}
           </a>
         )}
@@ -43,6 +54,7 @@ export default CtaPrimary;
 type ButtonProps = {
   children: React.ReactNode;
   href: string;
+  variant?: "primary" | "text";
   className?: string;
   wrapperClassName?: string;
 } & Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "className">;

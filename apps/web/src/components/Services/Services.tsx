@@ -56,7 +56,7 @@ const Services = ({
 
 export default Services;
 
-export type ServicesSectionProps = {
+type ServicesSectionProps = {
   data: Awaited<ReturnType<typeof getServicesData>>;
   section: SERVICES_SECTION_QUERY_RESULT;
   emergencySection: EMERGENCY_BANNER_QUERY_RESULT;

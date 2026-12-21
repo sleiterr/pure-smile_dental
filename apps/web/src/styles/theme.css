@@ -62,5 +62,6 @@
 
     /** Emergency Banner Styles */
     --color-emergency-banner: #003626;
+    --shadow-banner: 0 18px 44px 0 rgb(0 54 38 / 0.2);
     --color-accent: #00ba8e;
 }

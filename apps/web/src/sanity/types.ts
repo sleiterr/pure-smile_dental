@@ -187,6 +187,25 @@ export type HomePage = {
     linkLabel?: string;
     linkUrl?: string;
   };
+  whyChooseUs?: {
+    eyebrow?: string;
+    heading?: string;
+    text?: string;
+    image?: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      alt?: string;
+      _type: "image";
+    };
+    features?: Array<{
+      title?: string;
+      description?: string;
+      _type: "featuree";
+      _key: string;
+    }>;
+  };
 };
 
 export type SanityImagePaletteSwatch = {
@@ -486,6 +505,30 @@ export type EMERGENCY_BANNER_QUERY_RESULT = {
   linkUrl: string | null;
 } | null;
 
+// Source: ../web/src/sanity/queries.ts
+// Variable: WHY_CHOOSE_US_QUERY
+// Query: *[_type == 'homePage' && _id == "homePage"][0].whyChooseUs {    eyebrow,    heading,    text,    image{      ...,      asset->{url}    },    features[]{      _key,      title,      description    }  }
+export type WHY_CHOOSE_US_QUERY_RESULT = {
+  eyebrow: string | null;
+  heading: string | null;
+  text: string | null;
+  image: {
+    asset: {
+      url: string | null;
+    } | null;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  } | null;
+  features: Array<{
+    _key: string;
+    title: string | null;
+    description: string | null;
+  }> | null;
+} | null;
+
 // Query TypeMap
 import "@sanity/client";
 declare module "@sanity/client" {
@@ -498,5 +541,6 @@ declare module "@sanity/client" {
     '*[_type == "service" && slug.current == $slug][0]{\n_id,\n"title": coalesce(heroTitle, title),\nheroImage,\naboutHeading,\naboutText,\nbenefitsHeading,\nbenefits[]{_key, title, description, image},\nexpectHeading,\nexpectText\n}': SERVICE_BY_SLUG_QUERY_RESULT;
     '\n  *[_type == "service" && defined(slug.current)].slug.current\n  ': SERVICE_SLUGS_QUERY_RESULT;
     "\n  *[_type == \"homePage\" && _id == 'homePage'][0].emergencyBanner {\n    eyebrow,\n    title,\n    text,\n    callLabel,\n    linkLabel,\n    linkUrl\n  }\n": EMERGENCY_BANNER_QUERY_RESULT;
+    "\n  *[_type == 'homePage' && _id == \"homePage\"][0].whyChooseUs {\n    eyebrow,\n    heading,\n    text,\n    image{\n      ...,\n      asset->{url}\n    },\n    features[]{\n      _key,\n      title,\n      description\n    }\n  }\n  ": WHY_CHOOSE_US_QUERY_RESULT;
   }
 }

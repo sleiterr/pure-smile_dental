@@ -12,12 +12,13 @@ export type AboutSectionProps = {
 
 const About = ({ data }: AboutSectionProps) => {
   const imageUrl = data?.aboutImage?.asset?.url;
+  // paragraf split into array of paragraphs
   const paragraf = data?.aboutText?.split(/\n\s*\n/).filter(Boolean) ?? [];
 
   return (
     <SectionPage id="about" className="grid grid-cols-[1fr_1fr] gap-12 py-56">
       {imageUrl && (
-        <div className="relative mt-16 w-full max-w-[620px] aspect-[620/560]">
+        <div className="relative mt-16 w-full max-w-155 aspect-620/560">
           <Image
             src={imageUrl}
             alt="About Image"

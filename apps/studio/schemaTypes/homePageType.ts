@@ -6,6 +6,7 @@ const sectionGrups = [
   ['about', 'About'],
   ['service', 'Service'],
   ['emergency', 'Emergency Banner'],
+  ['whyChooseUs', 'Why Choose Us'],
 ]
 
 const groups = sectionGrups.map(([name, title]) => ({name, title}))
@@ -272,6 +273,62 @@ export const homePageType = defineType({
           description: 'Internal path, e.g. /emergency',
         }),
       ],
+    }),
+
+    //! Why Choose Us Section
+    defineField({
+      name: 'whyChooseUs',
+      title: 'Why Choose Us',
+      type: 'object',
+      group: 'whyChooseUs',
+      fields: [
+        defineField({
+          name: 'eyebrow',
+          type: 'string',
+          description: 'e.g. "Why Patients Choose Us""',
+        }),
+        defineField({
+          name: 'heading',
+          type: 'string',
+          description: 'e.g. "Modern Care. Experienced Professionals. A Comfortable Experience."',
+        }),
+        defineField({
+          name: 'text',
+          type: 'text',
+          rows: 3,
+        }),
+        defineField({
+          name: 'image',
+          type: 'image',
+          options: {hotspot: true},
+          fields: [
+            defineField({
+              name: 'alt',
+              type: 'string',
+              description: 'Alt text',
+            }),
+          ],
+        }),
+        defineField({
+          name: 'features',
+          type: 'array',
+          of: [
+            defineField({
+              type: 'object',
+              name: 'featuree',
+              // fields for each feature in the array
+              fields: [
+                defineField({name: 'title', type: 'string', validation: (r) => r.required()}),
+                defineField({name: 'description', type: 'text', rows: 2}),
+              ],
+              // preview use for the feature in the array
+              preview: {select: {title: 'title', subtitle: 'description'}},
+            }),
+          ],
+        }),
+      ],
+      // validation for the entire Why Choose Us section
+      validation: (r) => r.required(),
     }),
   ],
 })

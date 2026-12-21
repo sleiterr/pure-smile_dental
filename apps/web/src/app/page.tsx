@@ -10,6 +10,7 @@ import {
   getServicesData,
   getServicesSectionData,
   getEmergencySectionData,
+  getWhyChooseUsSectionData,
 } from "@/sanity/fetchers";
 
 type HomePageProps = {
@@ -36,6 +37,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     services,
     servicesSection,
     emergencySection,
+    whyChooseUsSection,
   ] = await Promise.all([
     getHomePageData(),
     getAboutSectionData(),
@@ -43,6 +45,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     getServicesData(page, PAGE_SIZE),
     getServicesSectionData(),
     getEmergencySectionData(),
+    getWhyChooseUsSectionData(),
   ]);
 
   return (
@@ -55,7 +58,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         emergencySection={emergencySection}
         callLable={homePage?.heroPhone}
       />
-      <WhyChooseUs />
+      <WhyChooseUs data={whyChooseUsSection} />
     </main>
   );
 }

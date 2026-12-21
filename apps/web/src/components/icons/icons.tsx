@@ -165,3 +165,21 @@ export const CheckIcon = (props: IconProps) => (
     />
   </svg>
 );
+
+export const PhoneIcon = (props: IconProps) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 17 17"
+    fill="currentColor"
+    {...props}
+  >
+    <path
+      d="M13.1995 10.6495L9.93922 11.2812C7.73704 10.1759 6.37672 8.90625 5.58505 6.92708L6.19459 3.65742L5.04238 0.59375H2.07289C1.18026 0.59375 0.477328 1.33141 0.610644 2.21404C0.943461 4.4175 1.9248 8.41265 4.79338 11.2812C7.80583 14.2937 12.1446 15.6009 14.5325 16.1205C15.4546 16.3212 16.2726 15.6018 16.2726 14.6581V11.8205L13.1995 10.6495Z"
+      fill="currentColor"
+      strokeWidth="1.1875"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      stroke="currentColor"
+    />
+  </svg>
+);

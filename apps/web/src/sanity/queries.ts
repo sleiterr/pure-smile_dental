@@ -111,3 +111,21 @@ export const EMERGENCY_BANNER_QUERY = defineQuery(`
     linkUrl
   }
 `);
+
+// Queries for fetching the "Why Choose Us" section from Sanity CMS
+export const WHY_CHOOSE_US_QUERY = defineQuery(`
+  *[_type == 'homePage' && _id == "homePage"][0].whyChooseUs {
+    eyebrow,
+    heading,
+    text,
+    image{
+      ...,
+      asset->{url}
+    },
+    features[]{
+      _key,
+      title,
+      description
+    }
+  }
+  `);
