@@ -318,6 +318,19 @@ export const homePageType = defineType({
               name: 'featuree',
               // fields for each feature in the array
               fields: [
+                defineField({
+                  name: 'icon',
+                  title: 'Icon',
+                  type: 'string',
+                  options: {
+                    list: [
+                      {title: 'Patient', value: 'patient'},
+                      {title: 'Dental Care', value: 'dentalCare'},
+                      {title: 'Patient Care', value: 'patientCare'},
+                      {title: 'Protection', value: 'protection'},
+                    ],
+                  },
+                }),
                 defineField({name: 'title', type: 'string', validation: (r) => r.required()}),
                 defineField({name: 'description', type: 'text', rows: 2}),
               ],

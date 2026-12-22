@@ -200,6 +200,7 @@ export type HomePage = {
       _type: "image";
     };
     features?: Array<{
+      icon?: "patient" | "dentalCare" | "patientCare" | "protection";
       title?: string;
       description?: string;
       _type: "featuree";
@@ -507,7 +508,7 @@ export type EMERGENCY_BANNER_QUERY_RESULT = {
 
 // Source: ../web/src/sanity/queries.ts
 // Variable: WHY_CHOOSE_US_QUERY
-// Query: *[_type == 'homePage' && _id == "homePage"][0].whyChooseUs {    eyebrow,    heading,    text,    image{      ...,      asset->{url}    },    features[]{      _key,      title,      description    }  }
+// Query: *[_type == 'homePage' && _id == "homePage"][0].whyChooseUs {    eyebrow,    heading,    text,    image{      ...,      asset->{url}    },    features[]{      _key,      icon,      title,      description    }  }
 export type WHY_CHOOSE_US_QUERY_RESULT = {
   eyebrow: string | null;
   heading: string | null;
@@ -524,6 +525,7 @@ export type WHY_CHOOSE_US_QUERY_RESULT = {
   } | null;
   features: Array<{
     _key: string;
+    icon: "dentalCare" | "patient" | "patientCare" | "protection" | null;
     title: string | null;
     description: string | null;
   }> | null;
@@ -541,6 +543,6 @@ declare module "@sanity/client" {
     '*[_type == "service" && slug.current == $slug][0]{\n_id,\n"title": coalesce(heroTitle, title),\nheroImage,\naboutHeading,\naboutText,\nbenefitsHeading,\nbenefits[]{_key, title, description, image},\nexpectHeading,\nexpectText\n}': SERVICE_BY_SLUG_QUERY_RESULT;
     '\n  *[_type == "service" && defined(slug.current)].slug.current\n  ': SERVICE_SLUGS_QUERY_RESULT;
     "\n  *[_type == \"homePage\" && _id == 'homePage'][0].emergencyBanner {\n    eyebrow,\n    title,\n    text,\n    callLabel,\n    linkLabel,\n    linkUrl\n  }\n": EMERGENCY_BANNER_QUERY_RESULT;
-    "\n  *[_type == 'homePage' && _id == \"homePage\"][0].whyChooseUs {\n    eyebrow,\n    heading,\n    text,\n    image{\n      ...,\n      asset->{url}\n    },\n    features[]{\n      _key,\n      title,\n      description\n    }\n  }\n  ": WHY_CHOOSE_US_QUERY_RESULT;
+    "\n  *[_type == 'homePage' && _id == \"homePage\"][0].whyChooseUs {\n    eyebrow,\n    heading,\n    text,\n    image{\n      ...,\n      asset->{url}\n    },\n    features[]{\n      _key,\n      icon,\n      title,\n      description\n    }\n  }\n  ": WHY_CHOOSE_US_QUERY_RESULT;
   }
 }

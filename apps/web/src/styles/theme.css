@@ -30,6 +30,13 @@
     /** Section background color */
     --color-section-bg: #F4FAF8;
 
+    /** Shadow color */
+    --shadow-card: 0 14px 40px 0 rgb(68 55 47 / 0.09);
+    --shadow-card-choose: 0 12px 36px 0 rgb(0 0.2118 0.149 / 0.06);
+    --shadow-widget: 0 26px 70px rgba(32, 37, 43, 0.18);
+    --shadow-banner: 0 18px 44px 0 rgb(0 54 38 / 0.2);
+
+
     /** cta-colors */
     --color-cta-primary: #00BA8E;
     --color-cta-primary-hover: #1AC9A0;
@@ -39,7 +46,6 @@
 
     /** Clinic widget colors */
     --color-contact-info: #003626;
-    --shadow-widget: 0 26px 70px rgba(32, 37, 43, 0.18);
     --color-border-widget: rgba(0, 54, 38, 0.6);
     --color-hours-border: #E7E4DF;
 
@@ -55,13 +61,14 @@
     --color-is-today: #4F766A;
 
     /** Services Styles */
-    --shadow-card: 0 14px 40px 0 rgb(68 55 47 / 0.09);
     --color-dot-active: #003626;
     --color-dot-inactive: color(srgb 0 0.2118 0.149 / 0.2);
     --color-dot-inactive-hover: #D7F5F0;
 
     /** Emergency Banner Styles */
     --color-emergency-banner: #003626;
-    --shadow-banner: 0 18px 44px 0 rgb(0 54 38 / 0.2);
     --color-accent: #00ba8e;
+
+    /** Section Choose Styles */
+    --color-card-choose-border: #e7e4df;
 }

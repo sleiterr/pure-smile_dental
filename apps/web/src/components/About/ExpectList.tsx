@@ -5,6 +5,7 @@ type ListProps = {
 };
 
 const ExpectList = ({ aboutFeatures }: ListProps) => {
+  // Calculate the number of rows needed for the grid
   const rows = Math.ceil(aboutFeatures.length / 2);
 
   return (

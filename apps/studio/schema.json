@@ -1139,6 +1139,31 @@
                 "of": {
                   "type": "object",
                   "attributes": {
+                    "icon": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "union",
+                        "of": [
+                          {
+                            "type": "string",
+                            "value": "patient"
+                          },
+                          {
+                            "type": "string",
+                            "value": "dentalCare"
+                          },
+                          {
+                            "type": "string",
+                            "value": "patientCare"
+                          },
+                          {
+                            "type": "string",
+                            "value": "protection"
+                          }
+                        ]
+                      },
+                      "optional": true
+                    },
                     "title": {
                       "type": "objectAttribute",
                       "value": {

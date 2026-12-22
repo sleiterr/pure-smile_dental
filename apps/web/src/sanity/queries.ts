@@ -124,6 +124,7 @@ export const WHY_CHOOSE_US_QUERY = defineQuery(`
     },
     features[]{
       _key,
+      icon,
       title,
       description
     }

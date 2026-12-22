@@ -183,3 +183,87 @@ export const PhoneIcon = (props: IconProps) => (
     />
   </svg>
 );
+
+export const PatientIcon = (props: IconProps) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 48 48"
+    fill="none"
+    {...props}
+  >
+    <path
+      d="M30 19C30 22.3137 27.3137 25 24 25C20.6863 25 18 22.3137 18 19C18 15.6863 20.6863 13 24 13C27.3137 13 30 15.6863 30 19Z"
+      strokeWidth="1.8"
+      stroke="currentColor"
+    />
+    <path
+      d="M14.5 34C15.2 29 18.3 26 24 26C29.7 26 32.8 29 33.5 34"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      stroke="currentColor"
+    />
+  </svg>
+);
+
+export const DentalCareIcon = (props: IconProps) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 48 48"
+    fill="none"
+    {...props}
+  >
+    <path
+      d="M18 15.4999C20.6 13.5999 22.8 14.5999 24 15.4999C25.2 14.5999 27.4 13.5999 30 15.4999C33.6 18.1999 32.4 22.9999 31.2 26.1999C30.3 28.6999 29.9 33.4999 27.4 33.4999C25.1 33.4999 25.3 28.9999 24 28.9999C22.7 28.9999 22.9 33.4999 20.6 33.4999C18.1 33.4999 17.7 28.6999 16.8 26.1999C15.6 22.9999 14.4 18.1999 18 15.4999Z"
+      strokeWidth="1.7"
+      stroke="currentColor"
+    />
+    <path
+      d="M32 13V15.5M32 15.5V18M32 15.5H29.5M32 15.5H34.5"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      stroke="currentColor"
+    />
+  </svg>
+);
+
+export const PatientCareIcon = (props: IconProps) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 48 48"
+    fill="none"
+    {...props}
+  >
+    <path
+      d="M24 34C24 34 15 28.6 15 22.3C15 19.1 17.2 17 20 17C22 17 23.3 18.1 24 19.4C24.7 18.1 26 17 28 17C30.8 17 33 19.1 33 22.3C33 28.6 24 34 24 34Z"
+      strokeWidth="1.8"
+      stroke="currentColor"
+    />
+    <path
+      d="M16 31C14.2 31.5 13 32.5 12.5 34M32 31C33.8 31.5 35 32.5 35.5 34"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      stroke="currentColor"
+    />
+  </svg>
+);
+
+export const ProtectionIcon = (props: IconProps) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 48 48"
+    fill="none"
+    {...props}
+  >
+    <path
+      d="M24 13.5L34 17V24.5C34 30.5 29.8 34.5 24 36.3C18.2 34.5 14 30.5 14 24.5V17L24 13.5Z"
+      strokeWidth="1.8"
+      stroke="currentColor"
+    />
+    <path
+      d="M19.5 24L22.5 27L28.5 21"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      stroke="currentColor"
+    />
+  </svg>
+);

@@ -18,12 +18,12 @@ const About = ({ data }: AboutSectionProps) => {
   return (
     <SectionPage id="about" className="grid grid-cols-[1fr_1fr] gap-12 py-56">
       {imageUrl && (
-        <div className="relative mt-16 w-full max-w-155 aspect-620/560">
+        <div className="relative w-full aspect-620/580 self-end">
           <Image
             src={imageUrl}
             alt="About Image"
             fill
-            sizes="(max-width: 620px) 100vw, 620px"
+            sizes="(max-width: 768px) 100vw, 50vw"
             className="rounded-xl object-cover"
           />
         </div>
