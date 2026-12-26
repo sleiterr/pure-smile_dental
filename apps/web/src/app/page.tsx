@@ -2,6 +2,7 @@ import Hero from "@/components/Hero/Hero";
 import About from "@/components/About/About";
 import Services from "@/components/Services/Services";
 import WhyChooseUs from "@/components/why-choose-us/WhyChooseUs";
+import Team from "@/components/Team/Team";
 
 import {
   getHomePageData,
@@ -11,6 +12,7 @@ import {
   getServicesSectionData,
   getEmergencySectionData,
   getWhyChooseUsSectionData,
+  getTeamSectionData,
 } from "@/sanity/fetchers";
 
 type HomePageProps = {
@@ -38,6 +40,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     servicesSection,
     emergencySection,
     whyChooseUsSection,
+    teamSection,
   ] = await Promise.all([
     getHomePageData(),
     getAboutSectionData(),
@@ -46,6 +49,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     getServicesSectionData(),
     getEmergencySectionData(),
     getWhyChooseUsSectionData(),
+    getTeamSectionData(),
   ]);
 
   return (
@@ -59,6 +63,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         callLable={homePage?.heroPhone}
       />
       <WhyChooseUs data={whyChooseUsSection} />
+      <Team data={teamSection} />
     </main>
   );
 }

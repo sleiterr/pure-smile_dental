@@ -7,6 +7,7 @@ const sectionGrups = [
   ['service', 'Service'],
   ['emergency', 'Emergency Banner'],
   ['whyChooseUs', 'Why Choose Us'],
+  ['team', 'Team'],
 ]
 
 const groups = sectionGrups.map(([name, title]) => ({name, title}))
@@ -342,6 +343,49 @@ export const homePageType = defineType({
       ],
       // validation for the entire Why Choose Us section
       validation: (r) => r.required(),
+    }),
+
+    //! Team Section
+    defineField({
+      name: 'team',
+      title: 'Team Section',
+      type: 'object',
+      group: 'team',
+      fields: [
+        defineField({
+          name: 'teamEyebrow',
+          title: 'Team Eyebrow',
+          type: 'string',
+        }),
+
+        defineField({
+          name: 'heading',
+          title: 'Heading',
+          type: 'string',
+          description: 'Main part, e.g. "Expert Dental Care,"',
+        }),
+
+        defineField({
+          name: 'headingAccent',
+          title: 'Heading Accent',
+          type: 'string',
+          description: 'Highlighted part, e.g. "Delivered with a Personal Touch"',
+        }),
+
+        defineField({
+          name: 'description',
+          title: 'Description',
+          type: 'text',
+          rows: 3,
+        }),
+
+        defineField({
+          name: 'memberEyebrow',
+          title: 'Team Member Page Eyebrow',
+          type: 'string',
+          description: 'Shown on /team/[slug], e.g. "Meet Our Team"',
+        }),
+      ],
     }),
   ],
 })

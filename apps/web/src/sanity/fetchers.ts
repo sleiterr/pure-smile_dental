@@ -9,6 +9,7 @@ import {
   SERVICES_SECTION_QUERY,
   EMERGENCY_BANNER_QUERY,
   WHY_CHOOSE_US_QUERY,
+  TEAM_SECTION_QUERY,
 } from "@/sanity/queries";
 import type {
   HOME_PAGE_QUERY_RESULT,
@@ -19,6 +20,7 @@ import type {
   SERVICES_SECTION_QUERY_RESULT,
   EMERGENCY_BANNER_QUERY_RESULT,
   WHY_CHOOSE_US_QUERY_RESULT,
+  TEAM_SECTION_QUERY_RESULT,
 } from "@/sanity/types";
 
 //! Fetchers for Hero Section
@@ -95,4 +97,12 @@ export async function getWhyChooseUsSectionData() {
     query: WHY_CHOOSE_US_QUERY,
   });
   return whyChooseSectionUsData as WHY_CHOOSE_US_QUERY_RESULT;
+}
+
+//! Fetchers for Team Section
+export async function getTeamSectionData() {
+  const { data: teamSectionData } = await sanityFetch({
+    query: TEAM_SECTION_QUERY,
+  });
+  return teamSectionData as TEAM_SECTION_QUERY_RESULT;
 }

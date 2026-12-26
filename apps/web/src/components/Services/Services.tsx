@@ -19,7 +19,7 @@ const Services = ({
 }: ServicesSectionProps) => {
   return (
     <SectionPage
-      classSection="relative bg-section-bg"
+      classSection="relative bg-(image:--gradient-section)"
       className="flex-col w-full py-30"
     >
       <div className="flex flex-col items-center mb-10">

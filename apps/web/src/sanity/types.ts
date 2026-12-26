@@ -22,6 +22,59 @@ export type SanityImageAssetReference = {
   [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
 };
 
+export type TeamMember = {
+  _id: string;
+  _type: "teamMember";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  slug?: Slug;
+  role?: string;
+  image?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  };
+  order?: number;
+  intro?: string;
+  bio?: string;
+  pageImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  };
+  tags?: Array<string>;
+};
+
+export type SanityImageCrop = {
+  _type: "sanity.imageCrop";
+  top?: number;
+  bottom?: number;
+  left?: number;
+  right?: number;
+};
+
+export type SanityImageHotspot = {
+  _type: "sanity.imageHotspot";
+  x?: number;
+  y?: number;
+  height?: number;
+  width?: number;
+};
+
+export type Slug = {
+  _type: "slug";
+  current?: string;
+  source?: string;
+};
+
 export type Service = {
   _id: string;
   _type: "service";
@@ -69,28 +122,6 @@ export type Service = {
   }>;
   expectHeading?: string;
   expectText?: string;
-};
-
-export type SanityImageCrop = {
-  _type: "sanity.imageCrop";
-  top?: number;
-  bottom?: number;
-  left?: number;
-  right?: number;
-};
-
-export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot";
-  x?: number;
-  y?: number;
-  height?: number;
-  width?: number;
-};
-
-export type Slug = {
-  _type: "slug";
-  current?: string;
-  source?: string;
 };
 
 export type DayHours = {
@@ -207,6 +238,13 @@ export type HomePage = {
       _key: string;
     }>;
   };
+  team?: {
+    teamEyebrow?: string;
+    heading?: string;
+    headingAccent?: string;
+    description?: string;
+    memberEyebrow?: string;
+  };
 };
 
 export type SanityImagePaletteSwatch = {
@@ -308,10 +346,11 @@ export type Geopoint = {
 
 export type AllSanitySchemaTypes =
   | SanityImageAssetReference
-  | Service
+  | TeamMember
   | SanityImageCrop
   | SanityImageHotspot
   | Slug
+  | Service
   | DayHours
   | ClinicInfo
   | HomePage
@@ -531,6 +570,73 @@ export type WHY_CHOOSE_US_QUERY_RESULT = {
   }> | null;
 } | null;
 
+// Source: ../web/src/sanity/queries.ts
+// Variable: TEAM_SECTION_QUERY
+// Query: *[_type == "homePage" && _id == "homePage"][0]{  team{    teamEyebrow,    heading,    headingAccent,    description  }}
+export type TEAM_SECTION_QUERY_RESULT = {
+  team: {
+    teamEyebrow: string | null;
+    heading: string | null;
+    headingAccent: string | null;
+    description: string | null;
+  } | null;
+} | null;
+
+// Source: ../web/src/sanity/queries.ts
+// Variable: TEAM_SLUG_QUERY
+// Query: *[_type == "teamMember" && defined(slug.current)].slug.current
+export type TEAM_SLUG_QUERY_RESULT = Array<string | null>;
+
+// Source: ../web/src/sanity/queries.ts
+// Variable: TEAM_LIST_QUERY
+// Query: {  "items": *[_type == "teamMember" && defined(slug.current)]  | order(order asc, name asc, _id asc)[$start...$end]{  _id,  name,  "slug": slug.current,  role,  image{  ...,  asset->{_id, url, metadata{lqip}}}  },  "total": count(*[_type == "teamMember" && defined(slug.current)])}
+export type TEAM_LIST_QUERY_RESULT = {
+  items: Array<{
+    _id: string;
+    name: string | null;
+    slug: string | null;
+    role: string | null;
+    image: {
+      asset: {
+        _id: string;
+        url: string | null;
+        metadata: {
+          lqip: string | null;
+        } | null;
+      } | null;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      alt?: string;
+      _type: "image";
+    } | null;
+  }>;
+  total: number;
+};
+
+// Source: ../web/src/sanity/queries.ts
+// Variable: TEAM_MEMBER_BY_SLUG_QUERY
+// Query: *[_type == "teamMember" && slug.current == $slug][0]{  _id,  intro,  bio,  image{    ...,    asset->{_id, url, metadata{lqip}}  }  }
+export type TEAM_MEMBER_BY_SLUG_QUERY_RESULT = {
+  _id: string;
+  intro: string | null;
+  bio: string | null;
+  image: {
+    asset: {
+      _id: string;
+      url: string | null;
+      metadata: {
+        lqip: string | null;
+      } | null;
+    } | null;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  } | null;
+} | null;
+
 // Query TypeMap
 import "@sanity/client";
 declare module "@sanity/client" {
@@ -544,5 +650,9 @@ declare module "@sanity/client" {
     '\n  *[_type == "service" && defined(slug.current)].slug.current\n  ': SERVICE_SLUGS_QUERY_RESULT;
     "\n  *[_type == \"homePage\" && _id == 'homePage'][0].emergencyBanner {\n    eyebrow,\n    title,\n    text,\n    callLabel,\n    linkLabel,\n    linkUrl\n  }\n": EMERGENCY_BANNER_QUERY_RESULT;
     "\n  *[_type == 'homePage' && _id == \"homePage\"][0].whyChooseUs {\n    eyebrow,\n    heading,\n    text,\n    image{\n      ...,\n      asset->{url}\n    },\n    features[]{\n      _key,\n      icon,\n      title,\n      description\n    }\n  }\n  ": WHY_CHOOSE_US_QUERY_RESULT;
+    '*[_type == "homePage" && _id == "homePage"][0]{\n  team{\n    teamEyebrow,\n    heading,\n    headingAccent,\n    description\n  }\n}': TEAM_SECTION_QUERY_RESULT;
+    '\n  *[_type == "teamMember" && defined(slug.current)].slug.current\n': TEAM_SLUG_QUERY_RESULT;
+    '{\n  "items": *[_type == "teamMember" && defined(slug.current)]\n  | order(order asc, name asc, _id asc)[$start...$end]{\n  _id,\n  name,\n  "slug": slug.current,\n  role,\n  image{\n  ...,\n  asset->{_id, url, metadata{lqip}}}\n  },\n  "total": count(*[_type == "teamMember" && defined(slug.current)])\n}': TEAM_LIST_QUERY_RESULT;
+    '\n  *[_type == "teamMember" && slug.current == $slug][0]{\n  _id,\n  intro,\n  bio,\n  image{\n    ...,\n    asset->{_id, url, metadata{lqip}}\n  }\n  }\n': TEAM_MEMBER_BY_SLUG_QUERY_RESULT;
   }
 }

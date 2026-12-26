@@ -27,9 +27,6 @@
 
     --color-hero-span-bg: #d7f5f0;
 
-    /** Section background color */
-    --color-section-bg: #F4FAF8;
-
     /** Shadow color */
     --shadow-card: 0 14px 40px 0 rgb(68 55 47 / 0.09);
     --shadow-card-choose: 0 12px 36px 0 rgb(0 0.2118 0.149 / 0.06);

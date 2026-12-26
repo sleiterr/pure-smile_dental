@@ -130,3 +130,47 @@ export const WHY_CHOOSE_US_QUERY = defineQuery(`
     }
   }
   `);
+
+// Queries for fetching the team section from Sanity CMS
+export const TEAM_SECTION_QUERY =
+  defineQuery(`*[_type == "homePage" && _id == "homePage"][0]{
+  team{
+    teamEyebrow,
+    heading,
+    headingAccent,
+    description
+  }
+}`);
+
+// Queries for fetching all team member slugs from Sanity CMS
+export const TEAM_SLUG_QUERY = defineQuery(`
+  *[_type == "teamMember" && defined(slug.current)].slug.current
+`);
+
+// Queries for fetching the list of team members from Sanity CMS
+export const TEAM_LIST_QUERY = defineQuery(`{
+  "items": *[_type == "teamMember" && defined(slug.current)]
+  | order(order asc, name asc, _id asc)[$start...$end]{
+  _id,
+  name,
+  "slug": slug.current,
+  role,
+  image{
+  ...,
+  asset->{_id, url, metadata{lqip}}}
+  },
+  "total": count(*[_type == "teamMember" && defined(slug.current)])
+}`);
+
+// Queries for fetching a single team member by its slug from Sanity CMS
+export const TEAM_MEMBER_BY_SLUG_QUERY = defineQuery(`
+  *[_type == "teamMember" && slug.current == $slug][0]{
+  _id,
+  intro,
+  bio,
+  image{
+    ...,
+    asset->{_id, url, metadata{lqip}}
+  }
+  }
+`);

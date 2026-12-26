@@ -1,8 +1,9 @@
 import {structureTool} from 'sanity/structure'
-import {DocumentsIcon, HomeIcon, CaseIcon, ThListIcon} from '@sanity/icons'
+import {DocumentsIcon, HomeIcon, CaseIcon, ThListIcon, UsersIcon} from '@sanity/icons'
 
 const singletonTypes = new Set(['homePage'])
 const serviceTypes = new Set(['services'])
+const teamTypes = new Set(['teamMember'])
 
 export const structure = structureTool({
   structure: (S) =>
@@ -25,6 +26,9 @@ export const structure = structureTool({
 
         S.divider(),
 
+        S.documentTypeListItem('clinicInfo').title('Clinic Info'),
+
+        S.divider(),
         S.listItem()
           .title('Service')
           .icon(CaseIcon)
@@ -35,8 +39,16 @@ export const structure = structureTool({
           ),
 
         S.divider(),
-        S.documentTypeListItem('clinicInfo').title('Clinic Info'),
+
+        S.listItem()
+          .title('Team Members')
+          .icon(UsersIcon)
+          .child(
+            S.list()
+              .title('Team')
+              .items([S.documentTypeListItem('teamMember').title('Team Members').icon(UsersIcon)]),
+          ),
       ]),
 })
 
-export {singletonTypes, serviceTypes}
+export {singletonTypes, serviceTypes, teamTypes}
