@@ -68,4 +68,9 @@
 
     /** Section Choose Styles */
     --color-card-choose-border: #e7e4df;
+
+    /** Section Teams Styles */
+    --shadow-team-card:
+        0 0 0 1px #cee1d8,
+        0 14px 20px 0 rgb(0 54 38 / 0.07);
 }

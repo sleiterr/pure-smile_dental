@@ -3,8 +3,6 @@ import { Inter, Manrope } from "next/font/google";
 import { SanityLive } from "@/sanity/live";
 import "../styles/globals.css";
 
-import Header from "@/components/Header/Header";
-
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
@@ -36,7 +34,6 @@ export default async function RootLayout({
       className={`${inter.variable} ${manrope.variable} h-full antialiased scroll-smooth`}
     >
       <body suppressHydrationWarning className="min-h-full flex flex-col">
-        <Header />
         {children}
         <SanityLive />
       </body>

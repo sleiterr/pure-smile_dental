@@ -10,6 +10,8 @@ import {
   EMERGENCY_BANNER_QUERY,
   WHY_CHOOSE_US_QUERY,
   TEAM_SECTION_QUERY,
+  TEAM_MEMBER_BY_SLUG_QUERY,
+  TEAM_LIST_QUERY,
 } from "@/sanity/queries";
 import type {
   HOME_PAGE_QUERY_RESULT,
@@ -21,6 +23,8 @@ import type {
   EMERGENCY_BANNER_QUERY_RESULT,
   WHY_CHOOSE_US_QUERY_RESULT,
   TEAM_SECTION_QUERY_RESULT,
+  TEAM_MEMBER_BY_SLUG_QUERY_RESULT,
+  TEAM_LIST_QUERY_RESULT,
 } from "@/sanity/types";
 
 //! Fetchers for Hero Section
@@ -105,4 +109,32 @@ export async function getTeamSectionData() {
     query: TEAM_SECTION_QUERY,
   });
   return teamSectionData as TEAM_SECTION_QUERY_RESULT;
+}
+
+//! Fetchers for Team Member by Slug
+export async function getTeamMemberBySlugData(slug: string) {
+  const { data: teamData } = await sanityFetch({
+    query: TEAM_MEMBER_BY_SLUG_QUERY,
+    params: { slug },
+  });
+  return teamData as TEAM_MEMBER_BY_SLUG_QUERY_RESULT;
+}
+
+//! Fetchers for Team List
+export async function getTeamListData(page = 1, pageSize = 6) {
+  const { data: items } = await sanityFetch({
+    query: TEAM_LIST_QUERY,
+  });
+
+  const total = items.length;
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const currentPage = Math.min(page, totalPages);
+  const start = (currentPage - 1) * pageSize;
+
+  return {
+    items: items.slice(start, start + pageSize),
+    total,
+    totalPages,
+    currentPage,
+  };
 }

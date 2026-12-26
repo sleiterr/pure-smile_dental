@@ -50,7 +50,7 @@ export type TeamMember = {
     alt?: string;
     _type: "image";
   };
-  tags?: Array<string>;
+  focusAreas?: Array<string>;
 };
 
 export type SanityImageCrop = {
@@ -589,38 +589,38 @@ export type TEAM_SLUG_QUERY_RESULT = Array<string | null>;
 
 // Source: ../web/src/sanity/queries.ts
 // Variable: TEAM_LIST_QUERY
-// Query: {  "items": *[_type == "teamMember" && defined(slug.current)]  | order(order asc, name asc, _id asc)[$start...$end]{  _id,  name,  "slug": slug.current,  role,  image{  ...,  asset->{_id, url, metadata{lqip}}}  },  "total": count(*[_type == "teamMember" && defined(slug.current)])}
-export type TEAM_LIST_QUERY_RESULT = {
-  items: Array<{
-    _id: string;
-    name: string | null;
-    slug: string | null;
-    role: string | null;
-    image: {
-      asset: {
-        _id: string;
-        url: string | null;
-        metadata: {
-          lqip: string | null;
-        } | null;
+// Query: *[_type == "teamMember" && defined(slug.current)]  | order(order asc, name asc, _id asc) {    _id,    name,    "slug": slug.current,    role,    image{      ...,      asset->{_id, url, metadata{lqip}}    }  }
+export type TEAM_LIST_QUERY_RESULT = Array<{
+  _id: string;
+  name: string | null;
+  slug: string | null;
+  role: string | null;
+  image: {
+    asset: {
+      _id: string;
+      url: string | null;
+      metadata: {
+        lqip: string | null;
       } | null;
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      alt?: string;
-      _type: "image";
     } | null;
-  }>;
-  total: number;
-};
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  } | null;
+}>;
 
 // Source: ../web/src/sanity/queries.ts
 // Variable: TEAM_MEMBER_BY_SLUG_QUERY
-// Query: *[_type == "teamMember" && slug.current == $slug][0]{  _id,  intro,  bio,  image{    ...,    asset->{_id, url, metadata{lqip}}  }  }
+// Query: *[_type == "teamMember" && slug.current == $slug][0]{  _id,  name,  role,  intro,  bio,  focusAreas,  image{    ...,    asset->{_id, url, metadata{lqip}}  }  }
 export type TEAM_MEMBER_BY_SLUG_QUERY_RESULT = {
   _id: string;
+  name: string | null;
+  role: string | null;
   intro: string | null;
   bio: string | null;
+  focusAreas: Array<string> | null;
   image: {
     asset: {
       _id: string;
@@ -652,7 +652,7 @@ declare module "@sanity/client" {
     "\n  *[_type == 'homePage' && _id == \"homePage\"][0].whyChooseUs {\n    eyebrow,\n    heading,\n    text,\n    image{\n      ...,\n      asset->{url}\n    },\n    features[]{\n      _key,\n      icon,\n      title,\n      description\n    }\n  }\n  ": WHY_CHOOSE_US_QUERY_RESULT;
     '*[_type == "homePage" && _id == "homePage"][0]{\n  team{\n    teamEyebrow,\n    heading,\n    headingAccent,\n    description\n  }\n}': TEAM_SECTION_QUERY_RESULT;
     '\n  *[_type == "teamMember" && defined(slug.current)].slug.current\n': TEAM_SLUG_QUERY_RESULT;
-    '{\n  "items": *[_type == "teamMember" && defined(slug.current)]\n  | order(order asc, name asc, _id asc)[$start...$end]{\n  _id,\n  name,\n  "slug": slug.current,\n  role,\n  image{\n  ...,\n  asset->{_id, url, metadata{lqip}}}\n  },\n  "total": count(*[_type == "teamMember" && defined(slug.current)])\n}': TEAM_LIST_QUERY_RESULT;
-    '\n  *[_type == "teamMember" && slug.current == $slug][0]{\n  _id,\n  intro,\n  bio,\n  image{\n    ...,\n    asset->{_id, url, metadata{lqip}}\n  }\n  }\n': TEAM_MEMBER_BY_SLUG_QUERY_RESULT;
+    '\n  *[_type == "teamMember" && defined(slug.current)]\n  | order(order asc, name asc, _id asc) {\n    _id,\n    name,\n    "slug": slug.current,\n    role,\n    image{\n      ...,\n      asset->{_id, url, metadata{lqip}}\n    }\n  }\n': TEAM_LIST_QUERY_RESULT;
+    '\n  *[_type == "teamMember" && slug.current == $slug][0]{\n  _id,\n  name,\n  role,\n  intro,\n  bio,\n  focusAreas,\n  image{\n    ...,\n    asset->{_id, url, metadata{lqip}}\n  }\n  }\n': TEAM_MEMBER_BY_SLUG_QUERY_RESULT;
   }
 }

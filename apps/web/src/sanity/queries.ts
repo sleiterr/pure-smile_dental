@@ -148,26 +148,29 @@ export const TEAM_SLUG_QUERY = defineQuery(`
 `);
 
 // Queries for fetching the list of team members from Sanity CMS
-export const TEAM_LIST_QUERY = defineQuery(`{
-  "items": *[_type == "teamMember" && defined(slug.current)]
-  | order(order asc, name asc, _id asc)[$start...$end]{
-  _id,
-  name,
-  "slug": slug.current,
-  role,
-  image{
-  ...,
-  asset->{_id, url, metadata{lqip}}}
-  },
-  "total": count(*[_type == "teamMember" && defined(slug.current)])
-}`);
+export const TEAM_LIST_QUERY = defineQuery(`
+  *[_type == "teamMember" && defined(slug.current)]
+  | order(order asc, name asc, _id asc) {
+    _id,
+    name,
+    "slug": slug.current,
+    role,
+    image{
+      ...,
+      asset->{_id, url, metadata{lqip}}
+    }
+  }
+`);
 
 // Queries for fetching a single team member by its slug from Sanity CMS
 export const TEAM_MEMBER_BY_SLUG_QUERY = defineQuery(`
   *[_type == "teamMember" && slug.current == $slug][0]{
   _id,
+  name,
+  role,
   intro,
   bio,
+  focusAreas,
   image{
     ...,
     asset->{_id, url, metadata{lqip}}

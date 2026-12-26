@@ -215,7 +215,7 @@
         },
         "optional": true
       },
-      "tags": {
+      "focusAreas": {
         "type": "objectAttribute",
         "value": {
           "type": "array",

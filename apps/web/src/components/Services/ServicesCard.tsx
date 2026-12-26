@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Image from "next/image";
 import CardServices from "../Card/Card";
 import { SERVICES_LIST_QUERY_RESULT } from "@/sanity/types";

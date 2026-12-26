@@ -3,7 +3,7 @@ import SectionPage from "@/components/Section/Section";
 import ServicesCard from "./ServicesCard";
 import { ToothIcon } from "../icons/icons";
 import Pagination from "../Pagination/Pagination";
-import EmergencyBanner from "../Emergency Banner/EmergencyBanner";
+import EmergencyBanner from "../EmergencyBanner/EmergencyBanner";
 
 import type {
   EMERGENCY_BANNER_QUERY_RESULT,
@@ -15,7 +15,7 @@ const Services = ({
   data,
   section,
   emergencySection,
-  callLable,
+  callLabel,
 }: ServicesSectionProps) => {
   return (
     <SectionPage
@@ -44,11 +44,12 @@ const Services = ({
         totalPages={data.totalPages}
         pageParam="servicesPage"
         controlsClassName="gap-10"
+        controlsPosition="bottom"
       >
         <ServicesCard items={data.items} />
       </Pagination>
       {emergencySection && (
-        <EmergencyBanner data={emergencySection} callLable={callLable} />
+        <EmergencyBanner data={emergencySection} callLabel={callLabel} />
       )}
     </SectionPage>
   );
@@ -60,5 +61,5 @@ type ServicesSectionProps = {
   data: Awaited<ReturnType<typeof getServicesData>>;
   section: SERVICES_SECTION_QUERY_RESULT;
   emergencySection: EMERGENCY_BANNER_QUERY_RESULT;
-  callLable?: string | null;
+  callLabel?: string | null;
 };

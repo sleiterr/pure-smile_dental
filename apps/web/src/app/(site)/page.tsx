@@ -13,24 +13,33 @@ import {
   getEmergencySectionData,
   getWhyChooseUsSectionData,
   getTeamSectionData,
+  getTeamListData,
 } from "@/sanity/fetchers";
 
 type HomePageProps = {
   searchParams?: Promise<{
     servicesPage?: string;
+    teamPage?: string;
   }>;
 };
 
+// Page size for services and team sections
 const PAGE_SIZE = 3;
+const TEAM_PAGE_SIZE = 3;
 
+// Helper function to convert search params to valid page numbers
 const toValidPage = (value?: string) => {
   const n = Number(value ?? 1);
   return Number.isSafeInteger(n) && n >= 1 ? n : 1;
 };
 
 export default async function HomePage({ searchParams }: HomePageProps) {
+  // Params use for pagination of services and team sections
   const params = await searchParams;
-  const page = toValidPage(params?.servicesPage);
+  // Convert search params to valid page numbers for services and team sections
+  const servicesPage = toValidPage(params?.servicesPage);
+  // Convert search params to valid page numbers for team section
+  const teamPage = toValidPage(params?.teamPage);
 
   const [
     homePage,
@@ -41,15 +50,17 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     emergencySection,
     whyChooseUsSection,
     teamSection,
+    teamList,
   ] = await Promise.all([
     getHomePageData(),
     getAboutSectionData(),
     getClinicInfoData(),
-    getServicesData(page, PAGE_SIZE),
+    getServicesData(servicesPage, PAGE_SIZE),
     getServicesSectionData(),
     getEmergencySectionData(),
     getWhyChooseUsSectionData(),
     getTeamSectionData(),
+    getTeamListData(teamPage, TEAM_PAGE_SIZE),
   ]);
 
   return (
@@ -60,10 +71,10 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         data={services}
         section={servicesSection}
         emergencySection={emergencySection}
-        callLable={homePage?.heroPhone}
+        callLabel={homePage?.heroPhone}
       />
       <WhyChooseUs data={whyChooseUsSection} />
-      <Team data={teamSection} />
+      <Team data={teamSection} teamList={teamList} />
     </main>
   );
 }

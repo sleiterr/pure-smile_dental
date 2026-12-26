@@ -8,10 +8,10 @@ import { MoveRight } from "lucide-react";
 import type { EMERGENCY_BANNER_QUERY_RESULT } from "@/sanity/types";
 type Props = {
   data: EMERGENCY_BANNER_QUERY_RESULT;
-  callLable?: string | null;
+  callLabel?: string | null;
 };
 
-const EmergencyBanner = ({ data, callLable }: Props) => {
+const EmergencyBanner = ({ data, callLabel }: Props) => {
   if (!data) return null;
 
   return (
@@ -37,15 +37,15 @@ const EmergencyBanner = ({ data, callLable }: Props) => {
         <p className="font-normal text-[15px] text-white/70">{data.text}</p>
       </div>
       <div className="flex items-center justify-center gap-6.5">
-        {callLable && data.callLabel && (
+        {callLabel && data.callLabel && (
           <CtaPrimary
-            href={`tel:${callLable}`}
+            href={`tel:${callLabel}`}
             className="shadow-cta md:py-3.75 md:px-5 text-sm"
           >
             <PhoneIcon className="size-4.75 shrink-0" />
             <div className="">
-              {data.callLabel} {callLable.trim().startsWith("+45") && "+45 "}
-              {formatPhone(callLable)}
+              {data.callLabel} {callLabel.trim().startsWith("+45") && "+45 "}
+              {formatPhone(callLabel)}
             </div>
           </CtaPrimary>
         )}
