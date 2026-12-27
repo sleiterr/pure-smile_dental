@@ -12,6 +12,7 @@ import {
   TEAM_SECTION_QUERY,
   TEAM_MEMBER_BY_SLUG_QUERY,
   TEAM_LIST_QUERY,
+  DENTAL_CARE_OPTIONS_QUERY,
 } from "@/sanity/queries";
 import type {
   HOME_PAGE_QUERY_RESULT,
@@ -24,7 +25,7 @@ import type {
   WHY_CHOOSE_US_QUERY_RESULT,
   TEAM_SECTION_QUERY_RESULT,
   TEAM_MEMBER_BY_SLUG_QUERY_RESULT,
-  TEAM_LIST_QUERY_RESULT,
+  DENTAL_CARE_OPTIONS_QUERY_RESULT,
 } from "@/sanity/types";
 
 //! Fetchers for Hero Section
@@ -137,4 +138,11 @@ export async function getTeamListData(page = 1, pageSize = 6) {
     totalPages,
     currentPage,
   };
+}
+
+export async function getDentalCareOptionsData() {
+  const { data: dentalCareOptionsData } = await sanityFetch({
+    query: DENTAL_CARE_OPTIONS_QUERY,
+  });
+  return dentalCareOptionsData;
 }

@@ -245,6 +245,24 @@ export type HomePage = {
     description?: string;
     memberEyebrow?: string;
   };
+  dentalCareOptions?: {
+    optionsEyebrow?: string;
+    heading?: string;
+    headingAccent?: string;
+    description?: string;
+    cards?: Array<{
+      title?: string;
+      text?: string;
+      link?: {
+        label?: string;
+        url?: string;
+      };
+      listTitle?: string;
+      items?: Array<string>;
+      _type: "optionCard";
+      _key: string;
+    }>;
+  };
 };
 
 export type SanityImagePaletteSwatch = {
@@ -637,6 +655,29 @@ export type TEAM_MEMBER_BY_SLUG_QUERY_RESULT = {
   } | null;
 } | null;
 
+// Source: ../web/src/sanity/queries.ts
+// Variable: DENTAL_CARE_OPTIONS_QUERY
+// Query: *[_type == "homePage" && _id == "homePage"][0] {    dentalCareOptions {      optionsEyebrow,      heading,      headingAccent,      description,      cards[]{        _key,        title,        text,        link{          label,          url        },        listTitle,        items[]      }    }  }
+export type DENTAL_CARE_OPTIONS_QUERY_RESULT = {
+  dentalCareOptions: {
+    optionsEyebrow: string | null;
+    heading: string | null;
+    headingAccent: string | null;
+    description: string | null;
+    cards: Array<{
+      _key: string;
+      title: string | null;
+      text: string | null;
+      link: {
+        label: string | null;
+        url: string | null;
+      } | null;
+      listTitle: string | null;
+      items: Array<string> | null;
+    }> | null;
+  } | null;
+} | null;
+
 // Query TypeMap
 import "@sanity/client";
 declare module "@sanity/client" {
@@ -654,5 +695,6 @@ declare module "@sanity/client" {
     '\n  *[_type == "teamMember" && defined(slug.current)].slug.current\n': TEAM_SLUG_QUERY_RESULT;
     '\n  *[_type == "teamMember" && defined(slug.current)]\n  | order(order asc, name asc, _id asc) {\n    _id,\n    name,\n    "slug": slug.current,\n    role,\n    image{\n      ...,\n      asset->{_id, url, metadata{lqip}}\n    }\n  }\n': TEAM_LIST_QUERY_RESULT;
     '\n  *[_type == "teamMember" && slug.current == $slug][0]{\n  _id,\n  name,\n  role,\n  intro,\n  bio,\n  focusAreas,\n  image{\n    ...,\n    asset->{_id, url, metadata{lqip}}\n  }\n  }\n': TEAM_MEMBER_BY_SLUG_QUERY_RESULT;
+    '\n  *[_type == "homePage" && _id == "homePage"][0] {\n    dentalCareOptions {\n      optionsEyebrow,\n      heading,\n      headingAccent,\n      description,\n      cards[]{\n        _key,\n        title,\n        text,\n        link{\n          label,\n          url\n        },\n        listTitle,\n        items[]\n      }\n    }\n  }\n  ': DENTAL_CARE_OPTIONS_QUERY_RESULT;
   }
 }

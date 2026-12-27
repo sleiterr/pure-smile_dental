@@ -6,8 +6,11 @@
 
     --color-primary: var(--text-primary);
 
-    --shadow-cta: 0 12px 24px 0 rgb(0 186 142 / 0.2);
+    --color-card-border: #A7C8BE;
     --color-line: #E7E4DF;
+
+    /** Surface colors for sections(OptionsDentalCare) */
+    --color-surface-soft: #f4faf8;
 
     /** Logo color */
     --color-logo: #20252B;
@@ -24,6 +27,8 @@
     --color-septenary: #4F766A;
     --color-octonary: #677A64;
     --color-nonary: #A64D2E;
+    --color-denary: #708596;
+    --color-undenary: #4F6169;
 
     --color-hero-span-bg: #d7f5f0;
 
@@ -32,6 +37,7 @@
     --shadow-card-choose: 0 12px 36px 0 rgb(0 0.2118 0.149 / 0.06);
     --shadow-widget: 0 26px 70px rgba(32, 37, 43, 0.18);
     --shadow-banner: 0 18px 44px 0 rgb(0 54 38 / 0.2);
+    --shadow-cta: 0 12px 24px 0 rgb(0 186 142 / 0.2);
 
 
     /** cta-colors */
@@ -40,6 +46,7 @@
 
     /** Rating colors */
     --color-icon-box: #D7F5F0;
+    --color-arrow-border: #b1cdbf;
 
     /** Clinic widget colors */
     --color-contact-info: #003626;

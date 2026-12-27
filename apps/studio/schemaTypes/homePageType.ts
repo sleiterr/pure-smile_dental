@@ -8,6 +8,7 @@ const sectionGrups = [
   ['emergency', 'Emergency Banner'],
   ['whyChooseUs', 'Why Choose Us'],
   ['team', 'Team'],
+  ['dentalCareOptions', 'Dental Care Options'],
 ]
 
 const groups = sectionGrups.map(([name, title]) => ({name, title}))
@@ -384,6 +385,93 @@ export const homePageType = defineType({
           title: 'Team Member Page Eyebrow',
           type: 'string',
           description: 'Shown on /team/[slug], e.g. "Meet Our Team"',
+        }),
+      ],
+    }),
+
+    defineField({
+      name: 'dentalCareOptions',
+      title: 'Dental Care Options',
+      type: 'object',
+      group: 'dentalCareOptions',
+      fields: [
+        defineField({
+          name: 'optionsEyebrow',
+          title: 'Options Eyebrow',
+          type: 'string',
+        }),
+
+        defineField({
+          name: 'heading',
+          title: 'Heading',
+          type: 'string',
+          description: 'Main part, e.g. "Flexible Options for"',
+        }),
+
+        defineField({
+          name: 'headingAccent',
+          title: 'Heading Accent',
+          type: 'string',
+          description: 'Highlighted part, e.g. "Your Dental Care"',
+        }),
+
+        defineField({
+          name: 'description',
+          title: 'Description',
+          type: 'text',
+          rows: 3,
+        }),
+
+        defineField({
+          name: 'cards',
+          type: 'array',
+          validation: (r) => r.max(3),
+          of: [
+            defineArrayMember({
+              type: 'object',
+              name: 'optionCard',
+              fields: [
+                defineField({
+                  name: 'title',
+                  type: 'string',
+                }),
+                defineField({
+                  name: 'text',
+                  type: 'text',
+                  rows: 3,
+                }),
+                defineField({
+                  name: 'link',
+                  type: 'object',
+                  options: {
+                    collapsible: true,
+                    collapsed: true,
+                  },
+                  fields: [
+                    defineField({
+                      name: 'label',
+                      type: 'string',
+                    }),
+                    defineField({
+                      name: 'url',
+                      type: 'url',
+                    }),
+                  ],
+                }),
+                defineField({
+                  name: 'listTitle',
+                  type: 'string',
+                }),
+
+                defineField({
+                  name: 'items',
+                  type: 'array',
+                  of: [{type: 'string'}],
+                }),
+              ],
+              preview: {select: {title: 'title'}},
+            }),
+          ],
         }),
       ],
     }),

@@ -177,3 +177,26 @@ export const TEAM_MEMBER_BY_SLUG_QUERY = defineQuery(`
   }
   }
 `);
+
+// Queries for fetching the dental care options section from Sanity CMS
+export const DENTAL_CARE_OPTIONS_QUERY = defineQuery(`
+  *[_type == "homePage" && _id == "homePage"][0] {
+    dentalCareOptions {
+      optionsEyebrow,
+      heading,
+      headingAccent,
+      description,
+      cards[]{
+        _key,
+        title,
+        text,
+        link{
+          label,
+          url
+        },
+        listTitle,
+        items[]
+      }
+    }
+  }
+  `);

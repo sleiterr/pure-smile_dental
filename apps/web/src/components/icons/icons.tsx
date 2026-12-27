@@ -267,3 +267,17 @@ export const ProtectionIcon = (props: IconProps) => (
     />
   </svg>
 );
+
+export const ArrowIcon = (props: IconProps) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 14 12"
+    fill="none"
+    {...props}
+  >
+    <path
+      fill="currentColor"
+      d="M5.72728 11.4545L1.12057e-05 5.72726L5.72728 -1.62125e-05L6.71166 0.971574L2.6591 5.02413H13.1548V6.43038H2.6591L6.71166 10.4702L5.72728 11.4545Z"
+    />
+  </svg>
+);

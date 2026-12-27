@@ -3,6 +3,7 @@ import About from "@/components/About/About";
 import Services from "@/components/Services/Services";
 import WhyChooseUs from "@/components/why-choose-us/WhyChooseUs";
 import Team from "@/components/Team/Team";
+import OptionsDentalCare from "@/components/DentalCareOptions/DentalCareOptions";
 
 import {
   getHomePageData,
@@ -14,6 +15,7 @@ import {
   getWhyChooseUsSectionData,
   getTeamSectionData,
   getTeamListData,
+  getDentalCareOptionsData,
 } from "@/sanity/fetchers";
 
 type HomePageProps = {
@@ -51,6 +53,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     whyChooseUsSection,
     teamSection,
     teamList,
+    dentalCareOptionsData,
   ] = await Promise.all([
     getHomePageData(),
     getAboutSectionData(),
@@ -61,6 +64,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     getWhyChooseUsSectionData(),
     getTeamSectionData(),
     getTeamListData(teamPage, TEAM_PAGE_SIZE),
+    getDentalCareOptionsData(),
   ]);
 
   return (
@@ -75,6 +79,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       />
       <WhyChooseUs data={whyChooseUsSection} />
       <Team data={teamSection} teamList={teamList} />
+      <OptionsDentalCare data={dentalCareOptionsData} />
     </main>
   );
 }
