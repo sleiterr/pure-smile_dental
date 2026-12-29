@@ -13,6 +13,7 @@ import {
   TEAM_MEMBER_BY_SLUG_QUERY,
   TEAM_LIST_QUERY,
   DENTAL_CARE_OPTIONS_QUERY,
+  DENTAL_ANXIETY_BANNER_QUERY,
 } from "@/sanity/queries";
 import type {
   HOME_PAGE_QUERY_RESULT,
@@ -25,7 +26,7 @@ import type {
   WHY_CHOOSE_US_QUERY_RESULT,
   TEAM_SECTION_QUERY_RESULT,
   TEAM_MEMBER_BY_SLUG_QUERY_RESULT,
-  DENTAL_CARE_OPTIONS_QUERY_RESULT,
+  DENTAL_ANXIETY_BANNER_QUERY_RESULT,
 } from "@/sanity/types";
 
 //! Fetchers for Hero Section
@@ -140,9 +141,18 @@ export async function getTeamListData(page = 1, pageSize = 6) {
   };
 }
 
+//! Fetchers for Dental Care Options Section
 export async function getDentalCareOptionsData() {
   const { data: dentalCareOptionsData } = await sanityFetch({
     query: DENTAL_CARE_OPTIONS_QUERY,
   });
   return dentalCareOptionsData;
+}
+
+//! Fetchers for Dental Anxiety Banner Section
+export async function getDentalAnxietyBannerData() {
+  const { data: dentalAnxietyBannerData } = await sanityFetch({
+    query: DENTAL_ANXIETY_BANNER_QUERY,
+  });
+  return dentalAnxietyBannerData as DENTAL_ANXIETY_BANNER_QUERY_RESULT;
 }

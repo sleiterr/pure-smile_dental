@@ -263,6 +263,21 @@ export type HomePage = {
       _key: string;
     }>;
   };
+  dentalAnxietyBanner?: {
+    eyebrow?: string;
+    title?: string;
+    text?: string;
+    image?: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      alt?: string;
+      _type: "image";
+    };
+    linkLabel?: string;
+    linkUrl?: string;
+  };
 };
 
 export type SanityImagePaletteSwatch = {
@@ -678,6 +693,27 @@ export type DENTAL_CARE_OPTIONS_QUERY_RESULT = {
   } | null;
 } | null;
 
+// Source: ../web/src/sanity/queries.ts
+// Variable: DENTAL_ANXIETY_BANNER_QUERY
+// Query: *[_type == "homePage" && _id == 'homePage'][0].dentalAnxietyBanner {    eyebrow,    title,    text,    image{      ...,      asset->{url}    },    linkLabel,    linkUrl  }
+export type DENTAL_ANXIETY_BANNER_QUERY_RESULT = {
+  eyebrow: string | null;
+  title: string | null;
+  text: string | null;
+  image: {
+    asset: {
+      url: string | null;
+    } | null;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  } | null;
+  linkLabel: string | null;
+  linkUrl: string | null;
+} | null;
+
 // Query TypeMap
 import "@sanity/client";
 declare module "@sanity/client" {
@@ -696,5 +732,6 @@ declare module "@sanity/client" {
     '\n  *[_type == "teamMember" && defined(slug.current)]\n  | order(order asc, name asc, _id asc) {\n    _id,\n    name,\n    "slug": slug.current,\n    role,\n    image{\n      ...,\n      asset->{_id, url, metadata{lqip}}\n    }\n  }\n': TEAM_LIST_QUERY_RESULT;
     '\n  *[_type == "teamMember" && slug.current == $slug][0]{\n  _id,\n  name,\n  role,\n  intro,\n  bio,\n  focusAreas,\n  image{\n    ...,\n    asset->{_id, url, metadata{lqip}}\n  }\n  }\n': TEAM_MEMBER_BY_SLUG_QUERY_RESULT;
     '\n  *[_type == "homePage" && _id == "homePage"][0] {\n    dentalCareOptions {\n      optionsEyebrow,\n      heading,\n      headingAccent,\n      description,\n      cards[]{\n        _key,\n        title,\n        text,\n        link{\n          label,\n          url\n        },\n        listTitle,\n        items[]\n      }\n    }\n  }\n  ': DENTAL_CARE_OPTIONS_QUERY_RESULT;
+    "\n  *[_type == \"homePage\" && _id == 'homePage'][0].dentalAnxietyBanner {\n    eyebrow,\n    title,\n    text,\n    image{\n      ...,\n      asset->{url}\n    },\n    linkLabel,\n    linkUrl\n  }\n": DENTAL_ANXIETY_BANNER_QUERY_RESULT;
   }
 }

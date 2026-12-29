@@ -16,6 +16,7 @@ import {
   getTeamSectionData,
   getTeamListData,
   getDentalCareOptionsData,
+  getDentalAnxietyBannerData,
 } from "@/sanity/fetchers";
 
 type HomePageProps = {
@@ -54,6 +55,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     teamSection,
     teamList,
     dentalCareOptionsData,
+    dentalAnxietyBannerData,
   ] = await Promise.all([
     getHomePageData(),
     getAboutSectionData(),
@@ -65,6 +67,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     getTeamSectionData(),
     getTeamListData(teamPage, TEAM_PAGE_SIZE),
     getDentalCareOptionsData(),
+    getDentalAnxietyBannerData(),
   ]);
 
   return (
@@ -79,7 +82,10 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       />
       <WhyChooseUs data={whyChooseUsSection} />
       <Team data={teamSection} teamList={teamList} />
-      <OptionsDentalCare data={dentalCareOptionsData} />
+      <OptionsDentalCare
+        data={dentalCareOptionsData}
+        dentalAnxietyBanner={dentalAnxietyBannerData}
+      />
     </main>
   );
 }

@@ -200,3 +200,17 @@ export const DENTAL_CARE_OPTIONS_QUERY = defineQuery(`
     }
   }
   `);
+
+export const DENTAL_ANXIETY_BANNER_QUERY = defineQuery(`
+  *[_type == "homePage" && _id == 'homePage'][0].dentalAnxietyBanner {
+    eyebrow,
+    title,
+    text,
+    image{
+      ...,
+      asset->{url}
+    },
+    linkLabel,
+    linkUrl
+  }
+`);

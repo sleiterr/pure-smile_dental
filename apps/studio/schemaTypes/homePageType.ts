@@ -9,6 +9,7 @@ const sectionGrups = [
   ['whyChooseUs', 'Why Choose Us'],
   ['team', 'Team'],
   ['dentalCareOptions', 'Dental Care Options'],
+  ['dentalAnxiety', 'Dental Anxiety Banner'],
 ]
 
 const groups = sectionGrups.map(([name, title]) => ({name, title}))
@@ -472,6 +473,60 @@ export const homePageType = defineType({
               preview: {select: {title: 'title'}},
             }),
           ],
+        }),
+      ],
+    }),
+
+    //! Dental Anxiety Banner
+    defineField({
+      name: 'dentalAnxietyBanner',
+      title: 'Dental Anxiety Banner',
+      type: 'object',
+      group: 'dentalAnxiety',
+      fields: [
+        defineField({
+          name: 'eyebrow',
+          type: 'string',
+          description: 'e.g. "DENTAL CARE AT YOUR PACE"',
+        }),
+
+        defineField({
+          name: 'title',
+          type: 'string',
+          description: 'e.g. "Nervous About Visiting the Dentist?"',
+        }),
+
+        defineField({
+          name: 'text',
+          type: 'text',
+          rows: 3,
+        }),
+
+        //? Banner Image for the Dental Anxiety section
+        defineField({
+          name: 'image',
+          title: 'Banner Image',
+          type: 'image',
+          options: {hotspot: true},
+          fields: [
+            defineField({
+              name: 'alt',
+              title: 'Alternative Text',
+              type: 'string',
+            }),
+          ],
+        }),
+
+        defineField({
+          name: 'linkLabel',
+          type: 'string',
+          description: 'e.g. "How We Can Help"',
+        }),
+
+        defineField({
+          name: 'linkUrl',
+          type: 'string',
+          description: 'Internal path, e.g. /dental-anxiety',
         }),
       ],
     }),

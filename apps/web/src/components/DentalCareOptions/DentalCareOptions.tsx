@@ -2,10 +2,17 @@ import Eyebrow from "../ui/Eyebrow";
 import { CircleCheck } from "lucide-react";
 import SectionPage from "@/components/Section/Section";
 import OptionsCard from "./OptionsCard";
+import DentalAnxietyBanner from "@/components/DentalAnxietyBanner/DentalAnxietyBanner";
 
-import { DENTAL_CARE_OPTIONS_QUERY_RESULT } from "@/sanity/types";
+import {
+  DENTAL_CARE_OPTIONS_QUERY_RESULT,
+  DENTAL_ANXIETY_BANNER_QUERY_RESULT,
+} from "@/sanity/types";
 
-const DentalCareOptions = ({ data }: DentalCareOptionsProps) => {
+const DentalCareOptions = ({
+  data,
+  dentalAnxietyBanner,
+}: DentalCareOptionsProps) => {
   return (
     <SectionPage classSection="bg-surface-soft" className="flex-col">
       <div className="flex flex-col items-center mb-10">
@@ -30,6 +37,9 @@ const DentalCareOptions = ({ data }: DentalCareOptionsProps) => {
           <OptionsCard key={card._key} card={card} />
         ))}
       </div>
+      {dentalAnxietyBanner && (
+        <DentalAnxietyBanner data={dentalAnxietyBanner} />
+      )}
     </SectionPage>
   );
 };
@@ -38,4 +48,5 @@ export default DentalCareOptions;
 
 type DentalCareOptionsProps = {
   data: DENTAL_CARE_OPTIONS_QUERY_RESULT;
+  dentalAnxietyBanner: DENTAL_ANXIETY_BANNER_QUERY_RESULT;
 };
