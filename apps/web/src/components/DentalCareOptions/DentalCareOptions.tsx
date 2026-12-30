@@ -14,7 +14,10 @@ const DentalCareOptions = ({
   dentalAnxietyBanner,
 }: DentalCareOptionsProps) => {
   return (
-    <SectionPage classSection="bg-surface-soft" className="flex-col">
+    <SectionPage
+      classSection="bg-surface-soft"
+      className="flex-col w-full pb-0"
+    >
       <div className="flex flex-col items-center mb-10">
         {/* Eyebrow */}
         <Eyebrow icon={<CircleCheck className="text-icon w-5 h-5" />}>

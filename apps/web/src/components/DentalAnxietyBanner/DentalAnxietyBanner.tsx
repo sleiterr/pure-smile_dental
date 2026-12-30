@@ -3,10 +3,7 @@ import type { DENTAL_ANXIETY_BANNER_QUERY_RESULT } from "@/sanity/types";
 import { clsx } from "clsx";
 
 import CtaPrimary from "../Button/CtaPrimary";
-
-type DentalAnxietyBannerProps = {
-  data: DENTAL_ANXIETY_BANNER_QUERY_RESULT;
-};
+import { MoveRight } from "lucide-react";
 
 const DentalAnxietyBanner = ({ data }: DentalAnxietyBannerProps) => {
   if (!data) return null;
@@ -15,10 +12,10 @@ const DentalAnxietyBanner = ({ data }: DentalAnxietyBannerProps) => {
     <div
       className={clsx(
         "grid grid-cols-2",
-        "absolute bottom-0 left-1/2 z-10 -translate-x-1/2 translate-y-1/2 ",
-        "w-[calc(100%_-_40px)] max-w-[1200px] min-h-[446px]",
+        "relative z-10 mt-40 -mb-65",
+        "w-[calc(100%-40px)] max-w-300 min-h-111.5",
 
-        "bg-emergency-banner shadow-banner rounded-[28px]",
+        "bg-emergency-banner shadow-anxiety-banner rounded-[28px]",
       )}
     >
       <div className="relative overflow-hidden rounded-l-[28px]">
@@ -36,19 +33,20 @@ const DentalAnxietyBanner = ({ data }: DentalAnxietyBannerProps) => {
         <span className="font-semibold text-xs text-white/80 uppercase tracking-[1.6px] pb-4.5">
           {data.eyebrow}
         </span>
-        <h4 className="font-heading font-bold text-[43px] text-secondary w-[436px] pb-[16px]">
+        <h4 className="font-heading font-bold text-[43px] text-secondary w-109 pb-4">
           {data.title}
         </h4>
-        <p className="font-normal text-[15px] text-white/80 w-[375px]">
+        <p className="font-normal text-[15px] text-white/80 w-93.75">
           {data.text}
         </p>
-        <div className="mt-[30px]">
+        <div className="mt-7.5">
           {data.linkUrl && data.linkLabel && (
             <CtaPrimary
               href={data.linkUrl}
-              className="text-sm text-quinary md:py-3.5 md:px-5"
+              className="group text-sm text-quinary md:py-3.5 md:px-5"
             >
               {data.linkLabel}
+              <MoveRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
             </CtaPrimary>
           )}
         </div>
@@ -58,3 +56,7 @@ const DentalAnxietyBanner = ({ data }: DentalAnxietyBannerProps) => {
 };
 
 export default DentalAnxietyBanner;
+
+type DentalAnxietyBannerProps = {
+  data: DENTAL_ANXIETY_BANNER_QUERY_RESULT;
+};

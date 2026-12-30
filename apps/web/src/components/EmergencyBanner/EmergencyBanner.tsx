@@ -49,8 +49,8 @@ const EmergencyBanner = ({ data, callLabel }: Props) => {
             </div>
           </CtaPrimary>
         )}
-        <CtaPrimary href="#" variant="text">
-          About acute toothache{" "}
+        <CtaPrimary href="/emergency" variant="text">
+          About acute toothache
           <MoveRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
         </CtaPrimary>
       </div>

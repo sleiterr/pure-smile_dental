@@ -4,6 +4,7 @@ import Services from "@/components/Services/Services";
 import WhyChooseUs from "@/components/why-choose-us/WhyChooseUs";
 import Team from "@/components/Team/Team";
 import OptionsDentalCare from "@/components/DentalCareOptions/DentalCareOptions";
+import Feedbacks from "@/components/Feedbacks/Feedbacks";
 
 import {
   getHomePageData,
@@ -86,6 +87,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         data={dentalCareOptionsData}
         dentalAnxietyBanner={dentalAnxietyBannerData}
       />
+      <Feedbacks />
     </main>
   );
 }

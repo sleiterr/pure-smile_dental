@@ -141,7 +141,7 @@ const Header = () => {
         {/* Cart and Actions */}
         <div className="flex items-center justify-center">
           <CtaPrimary
-            href="#"
+            href="/price"
             className="font-semibold! flex items-center gap-2! md:px-5!"
           >
             <PriceListIcon className="size-5.5" /> Treatment Prices
