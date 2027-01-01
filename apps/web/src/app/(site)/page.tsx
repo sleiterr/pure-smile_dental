@@ -18,18 +18,21 @@ import {
   getTeamListData,
   getDentalCareOptionsData,
   getDentalAnxietyBannerData,
+  getFeedbacksSectionData,
 } from "@/sanity/fetchers";
 
 type HomePageProps = {
   searchParams?: Promise<{
     servicesPage?: string;
     teamPage?: string;
+    feedbacksPage?: string;
   }>;
 };
 
 // Page size for services and team sections
 const PAGE_SIZE = 3;
 const TEAM_PAGE_SIZE = 3;
+const FEEDBACKS_PAGE_SIZE = 3;
 
 // Helper function to convert search params to valid page numbers
 const toValidPage = (value?: string) => {
@@ -44,6 +47,8 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   const servicesPage = toValidPage(params?.servicesPage);
   // Convert search params to valid page numbers for team section
   const teamPage = toValidPage(params?.teamPage);
+  // Convert search params to valid page numbers for feedbacks section
+  const feedbacksPage = toValidPage(params?.feedbacksPage);
 
   const [
     homePage,
@@ -57,6 +62,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     teamList,
     dentalCareOptionsData,
     dentalAnxietyBannerData,
+    feedbacksSectionData,
   ] = await Promise.all([
     getHomePageData(),
     getAboutSectionData(),
@@ -69,6 +75,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     getTeamListData(teamPage, TEAM_PAGE_SIZE),
     getDentalCareOptionsData(),
     getDentalAnxietyBannerData(),
+    getFeedbacksSectionData(feedbacksPage, FEEDBACKS_PAGE_SIZE),
   ]);
 
   return (
@@ -87,7 +94,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         data={dentalCareOptionsData}
         dentalAnxietyBanner={dentalAnxietyBannerData}
       />
-      <Feedbacks />
+      <Feedbacks data={feedbacksSectionData} />
     </main>
   );
 }

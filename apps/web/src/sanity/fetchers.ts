@@ -14,6 +14,7 @@ import {
   TEAM_LIST_QUERY,
   DENTAL_CARE_OPTIONS_QUERY,
   DENTAL_ANXIETY_BANNER_QUERY,
+  FEEDBACKS_SECTION_QUERY,
 } from "@/sanity/queries";
 import type {
   HOME_PAGE_QUERY_RESULT,
@@ -71,6 +72,7 @@ export async function getServiceBySlugData(slug: string) {
 }
 
 //! Fetchers for Services List
+//?   Use slice() for return only the feedback items for the current page.
 export async function getServicesData(page = 1, pageSize = 3) {
   const { data } = await sanityFetch({
     query: SERVICES_LIST_QUERY,
@@ -155,4 +157,28 @@ export async function getDentalAnxietyBannerData() {
     query: DENTAL_ANXIETY_BANNER_QUERY,
   });
   return dentalAnxietyBannerData as DENTAL_ANXIETY_BANNER_QUERY_RESULT;
+}
+
+//! Fetchers for Feedbacks Section
+//? Return only the feedback items for the current page.
+export async function getFeedbacksSectionData(page = 1, pageSize = 3) {
+  const { data } = await sanityFetch({
+    query: FEEDBACKS_SECTION_QUERY,
+  });
+
+  if (!data) return null;
+
+  const items = data.items ?? [];
+  const total = items.length;
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const currentPage = Math.min(page, totalPages);
+  const start = (currentPage - 1) * pageSize;
+
+  return {
+    section: data,
+    items: items.slice(start, start + pageSize),
+    total,
+    totalPages,
+    currentPage,
+  };
 }

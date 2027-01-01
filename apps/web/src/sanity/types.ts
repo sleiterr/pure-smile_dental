@@ -278,6 +278,28 @@ export type HomePage = {
     linkLabel?: string;
     linkUrl?: string;
   };
+  feedbacks?: {
+    eyebrow?: string;
+    heading?: string;
+    headingAccent?: string;
+    description?: string;
+    items?: Array<{
+      text?: string;
+      rating?: number;
+      image?: {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        alt?: string;
+        _type: "image";
+      };
+      author?: string;
+      authorLabel?: string;
+      _type: "feedback";
+      _key: string;
+    }>;
+  };
 };
 
 export type SanityImagePaletteSwatch = {
@@ -714,6 +736,33 @@ export type DENTAL_ANXIETY_BANNER_QUERY_RESULT = {
   linkUrl: string | null;
 } | null;
 
+// Source: ../web/src/sanity/queries.ts
+// Variable: FEEDBACKS_SECTION_QUERY
+// Query: *[_type == "homePage" && _id == "homePage"][0].feedbacks {    eyebrow,    heading,    headingAccent,    description,    items[]{      _key,      text,      rating,      image{        ...,        asset->{url}      },      author,      authorLabel    }  }
+export type FEEDBACKS_SECTION_QUERY_RESULT = {
+  eyebrow: string | null;
+  heading: string | null;
+  headingAccent: string | null;
+  description: string | null;
+  items: Array<{
+    _key: string;
+    text: string | null;
+    rating: number | null;
+    image: {
+      asset: {
+        url: string | null;
+      } | null;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      alt?: string;
+      _type: "image";
+    } | null;
+    author: string | null;
+    authorLabel: string | null;
+  }> | null;
+} | null;
+
 // Query TypeMap
 import "@sanity/client";
 declare module "@sanity/client" {
@@ -733,5 +782,6 @@ declare module "@sanity/client" {
     '\n  *[_type == "teamMember" && slug.current == $slug][0]{\n  _id,\n  name,\n  role,\n  intro,\n  bio,\n  focusAreas,\n  image{\n    ...,\n    asset->{_id, url, metadata{lqip}}\n  }\n  }\n': TEAM_MEMBER_BY_SLUG_QUERY_RESULT;
     '\n  *[_type == "homePage" && _id == "homePage"][0] {\n    dentalCareOptions {\n      optionsEyebrow,\n      heading,\n      headingAccent,\n      description,\n      cards[]{\n        _key,\n        title,\n        text,\n        link{\n          label,\n          url\n        },\n        listTitle,\n        items[]\n      }\n    }\n  }\n  ': DENTAL_CARE_OPTIONS_QUERY_RESULT;
     "\n  *[_type == \"homePage\" && _id == 'homePage'][0].dentalAnxietyBanner {\n    eyebrow,\n    title,\n    text,\n    image{\n      ...,\n      asset->{url}\n    },\n    linkLabel,\n    linkUrl\n  }\n": DENTAL_ANXIETY_BANNER_QUERY_RESULT;
+    '\n  *[_type == "homePage" && _id == "homePage"][0].feedbacks {\n    eyebrow,\n    heading,\n    headingAccent,\n    description,\n    items[]{\n      _key,\n      text,\n      rating,\n      image{\n        ...,\n        asset->{url}\n      },\n      author,\n      authorLabel\n    }\n  }\n': FEEDBACKS_SECTION_QUERY_RESULT;
   }
 }

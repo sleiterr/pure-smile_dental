@@ -10,6 +10,7 @@ const sectionGrups = [
   ['team', 'Team'],
   ['dentalCareOptions', 'Dental Care Options'],
   ['dentalAnxiety', 'Dental Anxiety Banner'],
+  ['feedbacks', 'Feedbacks'],
 ]
 
 const groups = sectionGrups.map(([name, title]) => ({name, title}))
@@ -390,6 +391,7 @@ export const homePageType = defineType({
       ],
     }),
 
+    //! Dental Care Options Section
     defineField({
       name: 'dentalCareOptions',
       title: 'Dental Care Options',
@@ -527,6 +529,66 @@ export const homePageType = defineType({
           name: 'linkUrl',
           type: 'string',
           description: 'Internal path, e.g. /dental-anxiety',
+        }),
+      ],
+    }),
+
+    //! Feedbacks Section
+    defineField({
+      name: 'feedbacks',
+      title: 'Feedbacks',
+      type: 'object',
+      group: 'feedbacks',
+      fields: [
+        defineField({name: 'eyebrow', type: 'string'}),
+        defineField({name: 'heading', type: 'string'}),
+        defineField({name: 'headingAccent', type: 'string'}),
+        defineField({name: 'description', type: 'text', rows: 2}),
+        defineField({
+          // Items array for individual feedback entries
+          name: 'items',
+          type: 'array',
+          of: [
+            defineArrayMember({
+              type: 'object',
+              name: 'feedback',
+              fields: [
+                {
+                  name: 'text',
+                  type: 'text',
+                  rows: 3,
+                },
+                defineField({
+                  name: 'rating',
+                  type: 'number',
+                  initialValue: 5,
+                  // validation rule to ensure the rating field is required and within a valid range.
+                  validation: (Rule) => Rule.required().integer().min(1).max(5),
+                }),
+                defineField({
+                  name: 'image',
+                  type: 'image',
+                  options: {hotspot: true},
+                  fields: [
+                    defineField({
+                      name: 'alt',
+                      type: 'string',
+                    }),
+                  ],
+                }),
+                defineField({
+                  name: 'author',
+                  type: 'string',
+                }),
+                defineField({
+                  name: 'authorLabel',
+                  type: 'string',
+                  initialValue: 'Patient',
+                }),
+              ],
+              preview: {select: {title: 'author', subtitle: 'text', media: 'image'}},
+            }),
+          ],
         }),
       ],
     }),

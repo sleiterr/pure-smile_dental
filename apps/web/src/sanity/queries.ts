@@ -201,6 +201,7 @@ export const DENTAL_CARE_OPTIONS_QUERY = defineQuery(`
   }
   `);
 
+// Queries for fetching the dental anxiety banner from Sanity CMS
 export const DENTAL_ANXIETY_BANNER_QUERY = defineQuery(`
   *[_type == "homePage" && _id == 'homePage'][0].dentalAnxietyBanner {
     eyebrow,
@@ -212,5 +213,25 @@ export const DENTAL_ANXIETY_BANNER_QUERY = defineQuery(`
     },
     linkLabel,
     linkUrl
+  }
+`);
+
+export const FEEDBACKS_SECTION_QUERY = defineQuery(`
+  *[_type == "homePage" && _id == "homePage"][0].feedbacks {
+    eyebrow,
+    heading,
+    headingAccent,
+    description,
+    items[]{
+      _key,
+      text,
+      rating,
+      image{
+        ...,
+        asset->{url}
+      },
+      author,
+      authorLabel
+    }
   }
 `);
